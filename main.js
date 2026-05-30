@@ -64,7 +64,7 @@ if(cvs){
   Pt.prototype.d=function(){
     ctx.beginPath();
     ctx.arc(this.x,this.y,this.s,0,Math.PI*2);
-    ctx.fillStyle='rgba(201,162,39,'+this.a+')';
+    ctx.fillStyle='rgba(184,150,46,'+this.a+')';
     ctx.fill();
   };
   for(var i=0;i<80;i++)pts.push(new Pt());
@@ -75,7 +75,7 @@ if(cvs){
         ctx.beginPath();
         ctx.moveTo(pts[i].x,pts[i].y);
         ctx.lineTo(pts[j].x,pts[j].y);
-        ctx.strokeStyle='rgba(201,162,39,'+(0.06*(1-d/100))+')';
+        ctx.strokeStyle='rgba(184,150,46,'+(0.06*(1-d/100))+')';
         ctx.lineWidth=.3;
         ctx.stroke();
       }
