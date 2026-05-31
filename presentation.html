@@ -1,2358 +1,732 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" dir="ltr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CGEI — Présentation Stratégique · ChronoSenSium</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230A0807'/><circle cx='16' cy='16' r='10' fill='none' stroke='%23B8962E' stroke-width='1.5'/><circle cx='16' cy='16' r='4' fill='%23B8962E'/><line x1='16' y1='2' x2='16' y2='8' stroke='%23B8962E' stroke-width='1.5'/><line x1='16' y1='24' x2='16' y2='30' stroke='%23B8962E' stroke-width='1.5'/><line x1='2' y1='16' x2='8' y2='16' stroke='%23B8962E' stroke-width='1.5'/><line x1='24' y1='16' x2='30' y2='16' stroke='%23B8962E' stroke-width='1.5'/></svg>" />
-  <style>
-    :root {
-      --bg: #0A0807;
-      --bg2: #0F0D0B;
-      --bg3: #141210;
-      --gold: #B8962E;
-      --gold-l: #D4AF6A;
-      --gold-d: #7A621A;
-      --gold-faint: rgba(184,150,46,0.08);
-      --gold-border: rgba(184,150,46,0.22);
-      --gold-border-h: rgba(184,150,46,0.5);
-      --tx: #EDE8DC;
-      --tx-dim: rgba(237,232,220,0.55);
-      --tx-faint: rgba(237,232,220,0.25);
-      --white: #F5F2EA;
-      --radius: 2px;
-      --radius-lg: 4px;
-      --transition: 0.35s cubic-bezier(0.4,0,0.2,1);
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--tx);
-      font-family: 'Lato', sans-serif;
-      font-weight: 300;
-      font-size: 15px;
-      line-height: 1.7;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    /* ─── GLOBAL ORNAMENT ─── */
-    .ornament {
-      display: inline-block;
-      width: 32px;
-      height: 1px;
-      background: var(--gold);
-      vertical-align: middle;
-      margin: 0 12px;
-    }
-
-    /* ─── NAVIGATION ─── */
-    #nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 1000;
-      background: rgba(10,8,7,0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--gold-border);
-      padding: 0 48px;
-      height: 60px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      transition: var(--transition);
-    }
-
-    .nav-logo {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      text-decoration: none;
-    }
-
-    .nav-logo svg { flex-shrink: 0; }
-
-    .nav-logo-text {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 15px;
-      font-weight: 400;
-      letter-spacing: 0.18em;
-      color: var(--gold);
-      text-transform: uppercase;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 0;
-      list-style: none;
-    }
-
-    .nav-links li a {
-      display: block;
-      padding: 0 18px;
-      height: 60px;
-      line-height: 60px;
-      font-size: 11px;
-      font-weight: 400;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--tx-dim);
-      text-decoration: none;
-      transition: color var(--transition);
-      white-space: nowrap;
-    }
-
-    .nav-links li a:hover,
-    .nav-links li a.active {
-      color: var(--gold);
-    }
-
-    .nav-cta {
-      padding: 8px 22px !important;
-      height: auto !important;
-      line-height: normal !important;
-      border: 1px solid var(--gold-border);
-      color: var(--gold) !important;
-      border-radius: var(--radius);
-      transition: background var(--transition), border-color var(--transition) !important;
-    }
-    .nav-cta:hover {
-      background: var(--gold-faint);
-      border-color: var(--gold-border-h) !important;
-    }
-
-    /* ─── PROGRESS BAR ─── */
-    #progress {
-      position: fixed;
-      top: 60px; left: 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--gold-d), var(--gold), var(--gold-l));
-      width: 0%;
-      z-index: 999;
-      transition: width 0.1s linear;
-    }
-
-    /* ─── COVER SECTION ─── */
-    #cover {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      padding: 120px 48px 80px;
-      text-align: center;
-      overflow: hidden;
-    }
-
-    .cover-bg {
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 60% 50% at 50% 40%, rgba(184,150,46,0.06) 0%, transparent 70%),
-        radial-gradient(ellipse 40% 30% at 20% 80%, rgba(184,150,46,0.03) 0%, transparent 60%),
-        radial-gradient(ellipse 40% 30% at 80% 20%, rgba(184,150,46,0.03) 0%, transparent 60%);
-      pointer-events: none;
-    }
-
-    /* Orbital SVG background */
-    .cover-orbital {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-      opacity: 0.08;
-    }
-
-    .cover-eyebrow {
-      font-size: 10px;
-      font-weight: 400;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 28px;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0;
-    }
-
-    .cover-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 16px;
-      border: 1px solid var(--gold-border);
-      border-radius: 20px;
-      font-size: 10px;
-      letter-spacing: 0.2em;
-      color: var(--gold);
-      text-transform: uppercase;
-      margin-bottom: 32px;
-      background: var(--gold-faint);
-    }
-
-    .cover-badge::before {
-      content: '';
-      display: block;
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--gold);
-      animation: pulse 2.5s ease infinite;
-    }
-
-    @keyframes pulse {
-      0%,100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.6); }
-    }
-
-    .cover-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(52px, 8vw, 96px);
-      font-weight: 300;
-      line-height: 1.05;
-      letter-spacing: 0.02em;
-      color: var(--white);
-      margin-bottom: 12px;
-      position: relative;
-    }
-
-    .cover-title em {
-      font-style: italic;
-      color: var(--gold-l);
-    }
-
-    .cover-subtitle {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(18px, 2.5vw, 26px);
-      font-weight: 300;
-      font-style: italic;
-      color: var(--tx-dim);
-      margin-bottom: 48px;
-      letter-spacing: 0.05em;
-    }
-
-    .cover-divider {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 20px;
-      margin-bottom: 48px;
-    }
-
-    .cover-divider-line {
-      width: 80px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold));
-    }
-
-    .cover-divider-line:last-child {
-      background: linear-gradient(90deg, var(--gold), transparent);
-    }
-
-    .cover-divider-diamond {
-      width: 8px;
-      height: 8px;
-      background: var(--gold);
-      transform: rotate(45deg);
-    }
-
-    .cover-meta {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 40px;
-      margin-bottom: 56px;
-      flex-wrap: wrap;
-    }
-
-    .cover-meta-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .cover-meta-label {
-      font-size: 9px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--gold);
-    }
-
-    .cover-meta-value {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 16px;
-      font-weight: 400;
-      color: var(--tx);
-      letter-spacing: 0.05em;
-    }
-
-    .cover-meta-sep {
-      width: 1px;
-      height: 36px;
-      background: var(--gold-border);
-    }
-
-    .cover-cta-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 14px 32px;
-      background: var(--gold);
-      color: var(--bg);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      text-decoration: none;
-      border: none;
-      border-radius: var(--radius);
-      cursor: pointer;
-      transition: background var(--transition), transform var(--transition);
-    }
-
-    .btn-primary:hover {
-      background: var(--gold-l);
-      transform: translateY(-1px);
-    }
-
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 14px 32px;
-      background: transparent;
-      color: var(--gold);
-      font-size: 11px;
-      font-weight: 400;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      text-decoration: none;
-      border: 1px solid var(--gold-border);
-      border-radius: var(--radius);
-      cursor: pointer;
-      transition: background var(--transition), border-color var(--transition), transform var(--transition);
-    }
-
-    .btn-secondary:hover {
-      background: var(--gold-faint);
-      border-color: var(--gold-border-h);
-      transform: translateY(-1px);
-    }
-
-    .cover-scroll-hint {
-      position: absolute;
-      bottom: 36px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      color: var(--tx-faint);
-      font-size: 9px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      animation: fadeInUp 1s ease 1.5s both;
-    }
-
-    .cover-scroll-hint::after {
-      content: '';
-      width: 1px;
-      height: 40px;
-      background: linear-gradient(to bottom, var(--gold-d), transparent);
-      animation: scrollLine 2s ease-in-out infinite;
-    }
-
-    @keyframes scrollLine {
-      0% { transform: scaleY(0); transform-origin: top; }
-      50% { transform: scaleY(1); transform-origin: top; }
-      51% { transform: scaleY(1); transform-origin: bottom; }
-      100% { transform: scaleY(0); transform-origin: bottom; }
-    }
-
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateX(-50%) translateY(16px); }
-      to { opacity: 1; transform: translateX(-50%) translateY(0); }
-    }
-
-    /* ─── CONFIDENTIAL BANNER ─── */
-    .confid-banner {
-      width: 100%;
-      padding: 8px 48px;
-      background: rgba(184,150,46,0.06);
-      border-top: 1px solid var(--gold-border);
-      border-bottom: 1px solid var(--gold-border);
-      text-align: center;
-      font-size: 10px;
-      letter-spacing: 0.22em;
-      color: var(--gold);
-      text-transform: uppercase;
-    }
-
-    /* ─── SECTION WRAPPER ─── */
-    .section {
-      padding: 100px 0;
-      position: relative;
-    }
-
-    .section-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 48px;
-    }
-
-    .section-header {
-      margin-bottom: 64px;
-      display: flex;
-      align-items: flex-start;
-      gap: 32px;
-    }
-
-    .section-number {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 80px;
-      font-weight: 300;
-      color: var(--gold-border);
-      line-height: 1;
-      flex-shrink: 0;
-      margin-top: -12px;
-    }
-
-    .section-header-text {}
-
-    .section-eyebrow {
-      font-size: 9px;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 10px;
-    }
-
-    .section-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(32px, 4vw, 48px);
-      font-weight: 300;
-      line-height: 1.2;
-      letter-spacing: 0.02em;
-      color: var(--white);
-      margin-bottom: 16px;
-    }
-
-    .section-desc {
-      font-size: 15px;
-      color: var(--tx-dim);
-      max-width: 600px;
-      line-height: 1.75;
-    }
-
-    /* ─── SLIDE CARDS (Accordion) ─── */
-    .slides-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .slide-card {
-      background: var(--bg2);
-      border: 1px solid var(--gold-border);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      transition: border-color var(--transition);
-    }
-
-    .slide-card:hover,
-    .slide-card.open {
-      border-color: var(--gold-border-h);
-    }
-
-    .slide-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 28px 36px;
-      cursor: pointer;
-      user-select: none;
-      gap: 24px;
-      transition: background var(--transition);
-    }
-
-    .slide-header:hover {
-      background: var(--gold-faint);
-    }
-
-    .slide-header-left {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      flex: 1;
-    }
-
-    .slide-num {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 13px;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      color: var(--gold);
-      min-width: 28px;
-      flex-shrink: 0;
-    }
-
-    .slide-icon {
-      width: 40px;
-      height: 40px;
-      border: 1px solid var(--gold-border);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: border-color var(--transition), background var(--transition);
-    }
-
-    .slide-card.open .slide-icon,
-    .slide-header:hover .slide-icon {
-      border-color: var(--gold);
-      background: var(--gold-faint);
-    }
-
-    .slide-header-text { flex: 1; }
-
-    .slide-category {
-      font-size: 9px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 4px;
-    }
-
-    .slide-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 22px;
-      font-weight: 400;
-      color: var(--white);
-      line-height: 1.25;
-    }
-
-    .slide-summary {
-      font-size: 13px;
-      color: var(--tx-dim);
-      margin-top: 4px;
-      line-height: 1.5;
-    }
-
-    .slide-chevron {
-      width: 28px;
-      height: 28px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--gold);
-      transition: transform var(--transition);
-    }
-
-    .slide-card.open .slide-chevron {
-      transform: rotate(180deg);
-    }
-
-    .slide-body {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.5s cubic-bezier(0.4,0,0.2,1);
-    }
-
-    .slide-card.open .slide-body {
-      max-height: 2000px;
-    }
-
-    .slide-content {
-      padding: 0 36px 36px;
-      border-top: 1px solid var(--gold-border);
-      padding-top: 32px;
-    }
-
-    /* Content blocks inside slides */
-    .content-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
-      margin-bottom: 28px;
-    }
-
-    .content-block {
-      background: var(--bg3);
-      border: 1px solid var(--gold-border);
-      border-radius: var(--radius);
-      padding: 24px;
-    }
-
-    .content-block-label {
-      font-size: 9px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 10px;
-    }
-
-    .content-block-value {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 20px;
-      font-weight: 400;
-      color: var(--white);
-      line-height: 1.3;
-    }
-
-    .content-block-sub {
-      font-size: 12px;
-      color: var(--tx-dim);
-      margin-top: 6px;
-      line-height: 1.55;
-    }
-
-    .content-text {
-      font-size: 14px;
-      color: var(--tx-dim);
-      line-height: 1.8;
-      margin-bottom: 20px;
-    }
-
-    .content-text strong {
-      color: var(--tx);
-      font-weight: 700;
-    }
-
-    .content-list {
-      list-style: none;
-      margin-bottom: 20px;
-    }
-
-    .content-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 8px 0;
-      border-bottom: 1px solid rgba(184,150,46,0.08);
-      font-size: 14px;
-      color: var(--tx-dim);
-      line-height: 1.6;
-    }
-
-    .content-list li:last-child { border-bottom: none; }
-
-    .content-list li::before {
-      content: '◆';
-      font-size: 7px;
-      color: var(--gold);
-      margin-top: 7px;
-      flex-shrink: 0;
-    }
-
-    .content-list li strong {
-      color: var(--tx);
-    }
-
-    /* Timeline */
-    .timeline {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-      margin-bottom: 20px;
-    }
-
-    .timeline-item {
-      display: grid;
-      grid-template-columns: 80px 1fr;
-      gap: 24px;
-      padding: 16px 0;
-      border-bottom: 1px solid rgba(184,150,46,0.08);
-    }
-
-    .timeline-item:last-child { border-bottom: none; }
-
-    .timeline-year {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 16px;
-      font-weight: 500;
-      color: var(--gold);
-      padding-top: 2px;
-    }
-
-    .timeline-content { }
-
-    .timeline-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--tx);
-      margin-bottom: 3px;
-    }
-
-    .timeline-desc {
-      font-size: 13px;
-      color: var(--tx-dim);
-      line-height: 1.55;
-    }
-
-    /* Financial table */
-    .fin-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-bottom: 16px;
-      font-size: 13px;
-    }
-
-    .fin-table th {
-      text-align: left;
-      padding: 10px 16px;
-      font-size: 9px;
-      font-weight: 400;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--gold);
-      border-bottom: 1px solid var(--gold-border);
-      background: var(--bg3);
-    }
-
-    .fin-table td {
-      padding: 10px 16px;
-      color: var(--tx-dim);
-      border-bottom: 1px solid rgba(184,150,46,0.07);
-    }
-
-    .fin-table tr:hover td {
-      background: var(--gold-faint);
-      color: var(--tx);
-    }
-
-    .fin-table td:first-child {
-      color: var(--gold);
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 15px;
-    }
-
-    .fin-table td:not(:first-child) {
-      text-align: right;
-    }
-
-    .fin-table th:not(:first-child) {
-      text-align: right;
-    }
-
-    /* Tier comparison */
-    .tier-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-
-    .tier-card {
-      background: var(--bg3);
-      border: 1px solid var(--gold-border);
-      border-radius: var(--radius);
-      padding: 24px 20px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .tier-card.tier-featured {
-      border-color: var(--gold);
-    }
-
-    .tier-card.tier-featured::before {
-      content: 'T3 LEAD';
-      position: absolute;
-      top: 12px; right: -20px;
-      background: var(--gold);
-      color: var(--bg);
-      font-size: 8px;
-      font-weight: 700;
-      letter-spacing: 0.15em;
-      padding: 3px 30px;
-      transform: rotate(35deg);
-    }
-
-    .tier-label {
-      font-size: 9px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 12px;
-    }
-
-    .tier-amount {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 22px;
-      font-weight: 500;
-      color: var(--white);
-      margin-bottom: 16px;
-    }
-
-    .tier-rows { }
-
-    .tier-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 6px 0;
-      border-bottom: 1px solid rgba(184,150,46,0.07);
-      font-size: 12px;
-    }
-
-    .tier-row:last-child { border-bottom: none; }
-
-    .tier-row-label { color: var(--tx-faint); }
-    .tier-row-value { color: var(--tx); font-weight: 700; font-size: 12px; }
-
-    /* Ethics blocks */
-    .ethics-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
-    .ethics-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 16px;
-      background: var(--bg3);
-      border: 1px solid var(--gold-border);
-      border-radius: var(--radius);
-    }
-
-    .ethics-icon {
-      width: 32px;
-      height: 32px;
-      border: 1px solid var(--gold-border);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      color: var(--gold);
-      font-size: 14px;
-    }
-
-    .ethics-text { }
-
-    .ethics-title {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--tx);
-      margin-bottom: 3px;
-      letter-spacing: 0.05em;
-    }
-
-    .ethics-desc {
-      font-size: 11px;
-      color: var(--tx-dim);
-      line-height: 1.5;
-    }
-
-    /* ─── FAQ SECTION ─── */
-    .faq-trigger {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 24px;
-      padding: 10px 20px;
-      border: 1px solid var(--gold-border);
-      border-radius: 20px;
-      background: transparent;
-      color: var(--gold);
-      font-size: 11px;
-      font-weight: 400;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: background var(--transition), border-color var(--transition);
-    }
-
-    .faq-trigger:hover {
-      background: var(--gold-faint);
-      border-color: var(--gold-border-h);
-    }
-
-    .faq-section {
-      margin-top: 20px;
-      padding-top: 24px;
-      border-top: 1px solid var(--gold-border);
-      display: none;
-    }
-
-    .faq-section.visible { display: block; }
-
-    .faq-label {
-      font-size: 9px;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 16px;
-    }
-
-    .faq-item {
-      margin-bottom: 2px;
-      background: rgba(10,8,7,0.6);
-      border: 1px solid rgba(184,150,46,0.12);
-      border-radius: var(--radius);
-      overflow: hidden;
-    }
-
-    .faq-q {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 20px;
-      cursor: pointer;
-      gap: 16px;
-    }
-
-    .faq-q-text {
-      font-size: 13px;
-      color: var(--tx);
-      font-weight: 400;
-    }
-
-    .faq-chevron {
-      color: var(--gold);
-      font-size: 10px;
-      transition: transform 0.3s;
-      flex-shrink: 0;
-    }
-
-    .faq-item.open .faq-chevron { transform: rotate(180deg); }
-
-    .faq-a {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.35s ease;
-    }
-
-    .faq-item.open .faq-a { max-height: 400px; }
-
-    .faq-a-inner {
-      padding: 0 20px 16px;
-      font-size: 13px;
-      color: var(--tx-dim);
-      line-height: 1.75;
-      border-top: 1px solid rgba(184,150,46,0.1);
-      padding-top: 14px;
-    }
-
-    /* ─── ARCHITECTURE DIAGRAM ─── */
-    .arch-diagram {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      margin-bottom: 28px;
-    }
-
-    .arch-layer {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      padding: 16px 24px;
-      background: var(--bg3);
-      border: 1px solid var(--gold-border);
-      border-left: 3px solid var(--gold);
-      border-radius: var(--radius);
-      transition: background var(--transition);
-    }
-
-    .arch-layer:hover { background: var(--gold-faint); }
-
-    .arch-layer-num {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 32px;
-      font-weight: 300;
-      color: var(--gold-border-h);
-      min-width: 36px;
-      flex-shrink: 0;
-      line-height: 1;
-    }
-
-    .arch-layer-info { flex: 1; }
-
-    .arch-layer-name {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--gold);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: 3px;
-    }
-
-    .arch-layer-desc {
-      font-size: 13px;
-      color: var(--tx-dim);
-      line-height: 1.5;
-    }
-
-    .arch-layer-tag {
-      padding: 4px 12px;
-      border: 1px solid var(--gold-border);
-      border-radius: 12px;
-      font-size: 10px;
-      color: var(--gold);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    /* ─── CIV METRICS ─── */
-    .metric-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 0;
-      border-bottom: 1px solid rgba(184,150,46,0.08);
-    }
-
-    .metric-row:last-child { border-bottom: none; }
-
-    .metric-label {
-      font-size: 13px;
-      color: var(--tx-dim);
-    }
-
-    .metric-label strong { color: var(--tx); }
-
-    .metric-value {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 18px;
-      color: var(--gold);
-      font-weight: 400;
-    }
-
-    /* ─── NDA FLOW SECTION ─── */
-    #nda-flow {
-      background: var(--bg2);
-      border-top: 1px solid var(--gold-border);
-      border-bottom: 1px solid var(--gold-border);
-    }
-
-    .flow-steps {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 0;
-      margin-bottom: 48px;
-      position: relative;
-    }
-
-    .flow-steps::after {
-      content: '';
-      position: absolute;
-      top: 28px;
-      left: 10%;
-      right: 10%;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold-border), var(--gold-border), var(--gold-border), transparent);
-    }
-
-    .flow-step {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      padding: 0 12px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .flow-step-num {
-      width: 56px;
-      height: 56px;
-      border: 1px solid var(--gold);
-      border-radius: 50%;
-      background: var(--bg);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 20px;
-      font-weight: 500;
-      color: var(--gold);
-      margin-bottom: 16px;
-      flex-shrink: 0;
-    }
-
-    .flow-step-title {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--tx);
-      letter-spacing: 0.05em;
-      margin-bottom: 6px;
-    }
-
-    .flow-step-desc {
-      font-size: 11px;
-      color: var(--tx-dim);
-      line-height: 1.55;
-    }
-
-    .nda-cta-box {
-      background: var(--bg3);
-      border: 1px solid var(--gold-border);
-      border-radius: var(--radius-lg);
-      padding: 48px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .nda-cta-box::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(184,150,46,0.05) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .nda-cta-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 36px;
-      font-weight: 300;
-      color: var(--white);
-      margin-bottom: 16px;
-      letter-spacing: 0.02em;
-    }
-
-    .nda-cta-desc {
-      font-size: 14px;
-      color: var(--tx-dim);
-      max-width: 500px;
-      margin: 0 auto 32px;
-      line-height: 1.75;
-    }
-
-    /* ─── CONTACT MODAL ─── */
-    #modal-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(5,4,3,0.85);
-      z-index: 2000;
-      backdrop-filter: blur(8px);
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-    }
-
-    #modal-overlay.open { display: flex; }
-
-    .modal {
-      background: var(--bg2);
-      border: 1px solid var(--gold-border-h);
-      border-radius: var(--radius-lg);
-      padding: 48px;
-      max-width: 560px;
-      width: 100%;
-      position: relative;
-      animation: modalIn 0.35s cubic-bezier(0.4,0,0.2,1) both;
-    }
-
-    @keyframes modalIn {
-      from { opacity: 0; transform: scale(0.96) translateY(12px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
-    }
-
-    .modal-close {
-      position: absolute;
-      top: 20px; right: 20px;
-      width: 32px; height: 32px;
-      border: 1px solid var(--gold-border);
-      border-radius: 50%;
-      background: transparent;
-      color: var(--gold);
-      font-size: 16px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background var(--transition);
-    }
-
-    .modal-close:hover { background: var(--gold-faint); }
-
-    .modal-eyebrow {
-      font-size: 9px;
-      letter-spacing: 0.28em;
-      color: var(--gold);
-      text-transform: uppercase;
-      margin-bottom: 16px;
-    }
-
-    .modal-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 30px;
-      font-weight: 300;
-      color: var(--white);
-      margin-bottom: 8px;
-    }
-
-    .modal-desc {
-      font-size: 13px;
-      color: var(--tx-dim);
-      line-height: 1.7;
-      margin-bottom: 32px;
-    }
-
-    .form-group {
-      margin-bottom: 18px;
-    }
-
-    .form-label {
-      display: block;
-      font-size: 10px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 8px;
-    }
-
-    .form-input,
-    .form-select,
-    .form-textarea {
-      width: 100%;
-      background: var(--bg3);
-      border: 1px solid var(--gold-border);
-      border-radius: var(--radius);
-      padding: 12px 16px;
-      color: var(--tx);
-      font-family: 'Lato', sans-serif;
-      font-size: 14px;
-      font-weight: 300;
-      outline: none;
-      transition: border-color var(--transition);
-      appearance: none;
-    }
-
-    .form-input:focus,
-    .form-select:focus,
-    .form-textarea:focus {
-      border-color: var(--gold);
-    }
-
-    .form-input::placeholder,
-    .form-textarea::placeholder {
-      color: var(--tx-faint);
-    }
-
-    .form-textarea { resize: vertical; min-height: 80px; }
-
-    .form-select option { background: var(--bg2); }
-
-    .form-note {
-      font-size: 11px;
-      color: var(--tx-faint);
-      margin-top: 12px;
-      line-height: 1.55;
-    }
-
-    .form-success {
-      display: none;
-      text-align: center;
-      padding: 32px 0;
-    }
-
-    .form-success.show { display: block; }
-
-    .form-success-icon {
-      width: 60px;
-      height: 60px;
-      border: 1px solid var(--gold);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 20px;
-      color: var(--gold);
-      font-size: 24px;
-    }
-
-    .form-success-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 26px;
-      font-weight: 300;
-      color: var(--white);
-      margin-bottom: 10px;
-    }
-
-    .form-success-desc {
-      font-size: 13px;
-      color: var(--tx-dim);
-      line-height: 1.7;
-    }
-
-    /* ─── FOOTER ─── */
-    #footer {
-      border-top: 1px solid var(--gold-border);
-      padding: 48px;
-    }
-
-    .footer-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 32px;
-    }
-
-    .footer-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 32px;
-      flex-wrap: wrap;
-    }
-
-    .footer-logo-text {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 20px;
-      font-weight: 300;
-      letter-spacing: 0.1em;
-      color: var(--gold);
-    }
-
-    .footer-tagline {
-      font-size: 12px;
-      color: var(--tx-dim);
-      letter-spacing: 0.05em;
-      margin-top: 4px;
-    }
-
-    .footer-contacts {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      text-align: right;
-    }
-
-    .footer-contact-item {
-      font-size: 12px;
-      color: var(--tx-dim);
-    }
-
-    .footer-contact-item a {
-      color: var(--gold);
-      text-decoration: none;
-    }
-
-    .footer-contact-item a:hover { text-decoration: underline; }
-
-    .footer-divider {
-      height: 1px;
-      background: var(--gold-border);
-    }
-
-    .footer-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      flex-wrap: wrap;
-    }
-
-    .footer-copy {
-      font-size: 11px;
-      color: var(--tx-faint);
-      letter-spacing: 0.06em;
-    }
-
-    .footer-legal {
-      font-size: 10px;
-      color: var(--tx-faint);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      text-align: right;
-    }
-
-    /* ─── RESPONSIVE ─── */
-    @media (max-width: 900px) {
-      #nav { padding: 0 24px; }
-      .nav-links { display: none; }
-
-      .section-inner { padding: 0 24px; }
-      #cover { padding: 100px 24px 80px; }
-
-      .section-header { flex-direction: column; gap: 8px; }
-      .section-number { font-size: 56px; }
-
-      .tier-grid { grid-template-columns: 1fr; }
-
-      .flow-steps {
-        grid-template-columns: 1fr 1fr;
-        gap: 24px;
-      }
-
-      .flow-steps::after { display: none; }
-
-      .nda-cta-box { padding: 32px 24px; }
-
-      #footer { padding: 32px 24px; }
-      .footer-top { flex-direction: column; align-items: flex-start; }
-      .footer-contacts { text-align: left; }
-      .footer-bottom { flex-direction: column; align-items: flex-start; }
-    }
-
-    @media (max-width: 600px) {
-      .cover-meta { gap: 24px; }
-      .cover-meta-sep { display: none; }
-      .slide-header { padding: 20px; }
-      .slide-content { padding: 0 20px 24px; padding-top: 24px; }
-      .flow-steps { grid-template-columns: 1fr; }
-      .modal { padding: 32px 24px; }
-      .content-grid { grid-template-columns: 1fr; }
-    }
-
-    /* ─── ANIMATION UTILS ─── */
-    .fade-in {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-
-    .fade-in.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  </style>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>CGEI — Présentation Institutionnelle · ChronoSenSium 2026</title>
+<meta name="robots" content="noindex, nofollow"/>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230A0807'/><circle cx='16' cy='16' r='12' stroke='%23B8962E' stroke-width='1.2' fill='none'/><circle cx='16' cy='16' r='4' fill='%23B8962E'/></svg>"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500&display=swap" rel="stylesheet"/>
+<style>
+/* ── RESET & VARIABLES ────────────────────────────────────────────────────── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --gold:     #B8962E;
+  --gold-l:   #D4AF6A;
+  --gold-d:   #7A621A;
+  --gold-bg:  rgba(184,150,46,.07);
+  --gold-bd:  rgba(184,150,46,.20);
+  --gold-bd2: rgba(184,150,46,.10);
+  --bg:   #0A0807;
+  --bg2:  #060504;
+  --sf:   #0F0E0B;
+  --sf2:  #141210;
+  --bd:   rgba(255,255,255,.07);
+  --tx:   #EDE8DC;
+  --tx2:  #B8B0A0;
+  --mt:   #7A7268;
+  --mt2:  #4E4840;
+  --gn:   #5A9A6A;
+  --cy:   #5A8A9A;
+  --fd: 'Cormorant Garamond','Georgia',serif;
+  --fs: 'Switzer','Helvetica Neue',sans-serif;
+  --fc: 'JetBrains Mono','Courier New',monospace;
+  --r:  8px; --rl: 14px; --rp: 100px;
+  --t: .28s cubic-bezier(.16,1,.3,1);
+}
+html { overflow: hidden; }
+body {
+  font-family: var(--fs); background: var(--bg); color: var(--tx);
+  height: 100vh; overflow: hidden; cursor: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-weight: 300;
+}
+@media (hover:none) { body { cursor: auto; } html { overflow: auto; } body { overflow: auto; height: auto; } }
+::selection { background: rgba(184,150,46,.25); color:#fff; }
+a { color: inherit; text-decoration: none; }
+button { font-family: var(--fs); cursor: pointer; border: none; background: none; }
+:focus-visible { outline: 1px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+
+/* ── CURSOR ───────────────────────────────────────────────────────────────── */
+#cur { width:5px;height:5px;background:var(--gold);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .18s,height .18s,background .18s; }
+#cur-ring { width:24px;height:24px;border:1px solid rgba(184,150,46,.3);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .22s,height .22s,border-color .22s; }
+#cur.hov { width:9px;height:9px;background:var(--gold-l); }
+#cur-ring.hov { width:36px;height:36px;border-color:rgba(184,150,46,.6); }
+@media (hover:none) { #cur,#cur-ring { display:none; } }
+
+/* ── CANVAS ───────────────────────────────────────────────────────────────── */
+#cvs { position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.25; }
+
+/* ── HEADER PRES ──────────────────────────────────────────────────────────── */
+.pres-header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: .9rem 4%; border-bottom: 1px solid var(--gold-bd2);
+  background: rgba(10,8,7,.95); backdrop-filter: blur(20px);
+}
+.pres-brand {
+  font-family: var(--fc); font-size: .72rem; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--tx);
+}
+.pres-brand em { color: var(--gold); font-style: normal; }
+.pres-tag {
+  font-family: var(--fc); font-size: .6rem; color: var(--mt);
+  letter-spacing: .1em; text-transform: uppercase;
+}
+.pres-home {
+  font-family: var(--fc); font-size: .64rem; color: var(--gold);
+  letter-spacing: .08em; text-transform: uppercase;
+  padding: 6px 14px; border: 1px solid var(--gold-bd); border-radius: var(--rp);
+  transition: all var(--t);
+}
+.pres-home:hover { background: var(--gold-bg); }
+
+/* ── SLIDE ENGINE ─────────────────────────────────────────────────────────── */
+.slides-wrap {
+  position: fixed; top: 52px; left: 0; right: 0; bottom: 0; z-index: 1;
+  overflow: hidden;
+}
+.slide {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  padding: 3rem 6%;
+  opacity: 0; transform: translateY(30px);
+  transition: opacity .55s var(--t), transform .55s var(--t);
+  pointer-events: none;
+}
+.slide.active {
+  opacity: 1; transform: translateY(0);
+  pointer-events: auto;
+}
+.slide.prev {
+  opacity: 0; transform: translateY(-30px);
+}
+.slide-inner { max-width: 900px; width: 100%; }
+
+/* ── NAVIGATION SLIDES ───────────────────────────────────────────────────── */
+.slide-nav {
+  position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%);
+  z-index: 200; display: flex; align-items: center; gap: 1.5rem;
+  background: rgba(10,8,7,.9); border: 1px solid var(--gold-bd2);
+  border-radius: var(--rp); padding: .6rem 1.4rem;
+  backdrop-filter: blur(16px);
+}
+.sn-btn {
+  width: 32px; height: 32px; border-radius: 50%;
+  border: 1px solid var(--bd); color: var(--mt);
+  display: flex; align-items: center; justify-content: center;
+  transition: all .25s; font-size: .9rem;
+}
+.sn-btn:hover:not(:disabled) { border-color: var(--gold-bd); color: var(--gold); background: var(--gold-bg); }
+.sn-btn:disabled { opacity: .25; cursor: not-allowed; }
+.sn-counter {
+  font-family: var(--fc); font-size: .66rem; color: var(--mt);
+  letter-spacing: .08em; min-width: 60px; text-align: center;
+}
+.sn-dots { display: flex; gap: .4rem; align-items: center; }
+.sn-dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--mt2); transition: all .3s; cursor: pointer;
+}
+.sn-dot.active { background: var(--gold); width: 14px; border-radius: 3px; }
+
+/* ── SLIDE COMPONENTS ─────────────────────────────────────────────────────── */
+.s-eyebrow {
+  font-family: var(--fc); font-size: .62rem; letter-spacing: .22em;
+  text-transform: uppercase; color: var(--gold); opacity: .75; margin-bottom: 1rem;
+}
+.s-h1 {
+  font-family: var(--fd); font-size: clamp(2.2rem, 5vw, 4rem);
+  line-height: .95; font-weight: 300; margin-bottom: 1.8rem; color: var(--tx);
+}
+.s-h1 em { font-style: italic; color: var(--gold); }
+.s-lead {
+  font-size: clamp(.9rem, 1.2vw, 1rem); color: var(--tx2);
+  line-height: 2; max-width: 640px; font-weight: 300; margin-bottom: 1.8rem;
+}
+.s-two { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+@media (max-width: 768px) { .s-two { grid-template-columns: 1fr; gap: 2rem; } }
+.s-bq {
+  padding: 1.8rem 2rem; background: var(--gold-bg);
+  border-left: 2px solid var(--gold); border-radius: 0 var(--rl) var(--rl) 0;
+}
+.s-bq p { font-family: var(--fd); font-size: 1.05rem; font-style: italic; color: var(--gold-l); line-height: 1.9; }
+.s-bq cite { display: block; margin-top: .6rem; font-family: var(--fc); font-size: .6rem; color: var(--mt); font-style: normal; letter-spacing: .08em; text-transform: uppercase; }
+.s-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.s-card {
+  background: var(--sf); border: 1px solid var(--bd); border-radius: var(--rl);
+  padding: 1.6rem; transition: all .35s; position: relative; overflow: hidden;
+}
+.s-card::before { content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;transition:opacity .35s; }
+.s-card:hover { border-color: var(--gold-bd); transform: translateY(-3px); }
+.s-card:hover::before { opacity: 1; }
+.s-card-num { font-family: var(--fc); font-size: .58rem; color: var(--gold); letter-spacing: .18em; opacity: .7; margin-bottom: .8rem; }
+.s-card h3 { font-size: .9rem; font-weight: 500; color: var(--tx); margin-bottom: .5rem; }
+.s-card p  { font-size: .8rem; color: var(--mt); line-height: 1.8; }
+.s-tag { display: inline-flex; margin-top: .8rem; font-family: var(--fc); font-size: .58rem; color: var(--gold); letter-spacing: .06em; text-transform: uppercase; background: var(--gold-bg); border: 1px solid var(--gold-bd2); padding: 3px 10px; border-radius: var(--rp); }
+.s-list { display: flex; flex-direction: column; gap: .6rem; }
+.s-li { display: flex; gap: 1rem; padding: 1.1rem 1.3rem; background: var(--sf); border: 1px solid var(--bd); border-radius: var(--r); transition: border-color .3s; }
+.s-li:hover { border-color: var(--gold-bd); }
+.s-li-n { flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--gold-bg); border: 1px solid var(--gold-bd); display: flex; align-items: center; justify-content: center; font-family: var(--fc); font-size: .58rem; color: var(--gold); margin-top: 2px; }
+.s-li h4 { font-size: .86rem; font-weight: 500; color: var(--tx); margin-bottom: .25rem; }
+.s-li p  { font-size: .8rem; color: var(--mt); line-height: 1.75; }
+.s-seal {
+  margin-top: 1.5rem; padding: 1.2rem 1.6rem;
+  background: rgba(184,150,46,.04); border: 1px solid var(--gold-bd); border-radius: var(--rl);
+  position: relative; overflow: hidden;
+}
+.s-seal::before { content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.5; }
+.s-seal strong { display:block;font-family:var(--fc);font-size:.6rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem;opacity:.9; }
+.s-seal p { font-size:.78rem;color:var(--mt);line-height:1.8; }
+.s-terminal { background: var(--bg2); border: 1px solid var(--bd); border-radius: var(--r); overflow: hidden; }
+.s-term-bar { background: var(--sf); padding: .55rem .9rem; display: flex; gap: .4rem; align-items: center; border-bottom: 1px solid var(--bd); }
+.std { width:9px;height:9px;border-radius:50%;flex-shrink:0; }
+.std.r { background:#7A4040; } .std.y { background:#7A6A30; } .std.g { background:#3A6A40; }
+.s-term-title { font-family: var(--fc); font-size: .58rem; color: var(--mt); margin-left: auto; letter-spacing: .05em; }
+.s-term-body { padding: 1rem 1.2rem; font-family: var(--fc); font-size: .72rem; color: var(--tx2); line-height: 2; }
+.tc-c{color:var(--mt2);}.tc-p{color:var(--gold);}.tc-w{color:var(--tx);}.tc-m{color:var(--mt);}.tc-g{color:var(--gn);}.tc-b{color:var(--cy);}
+.s-cta-row { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+.btn { display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:var(--r);font-size:.84rem;font-weight:400;letter-spacing:.04em;transition:all var(--t);border:none;cursor:pointer;font-family:var(--fs); }
+.btn svg { transition: transform var(--t); flex-shrink: 0; }
+.btn:hover svg { transform: translateX(4px); }
+.btn-primary { background: var(--gold); color: #0A0807; font-weight: 500; }
+.btn-primary:hover { background: var(--gold-l); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(184,150,46,.28); }
+.btn-ghost { background: transparent; color: var(--tx2); border: 1px solid var(--bd); }
+.btn-ghost:hover { border-color: var(--gold-bd); color: var(--gold); transform: translateY(-2px); }
+
+/* ── PROGRESS BAR ─────────────────────────────────────────────────────────── */
+.progress-bar {
+  position: fixed; top: 52px; left: 0; right: 0; height: 1px; z-index: 99;
+  background: var(--bd2);
+}
+.progress-fill {
+  height: 100%; background: linear-gradient(90deg, var(--gold-d), var(--gold), var(--gold-l));
+  transition: width .4s var(--t);
+}
+
+/* ── SLIDE COVER ──────────────────────────────────────────────────────────── */
+.cover-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--gold-bg); border: 1px solid var(--gold-bd);
+  padding: 6px 16px; border-radius: var(--rp); margin-bottom: 2rem;
+  font-family: var(--fc); font-size: .62rem; letter-spacing: .12em;
+  color: var(--gold); text-transform: uppercase;
+}
+.cover-tag-dot { width:5px;height:5px;border-radius:50%;background:var(--gold);flex-shrink:0;animation:dot 2.2s ease-in-out infinite; }
+@keyframes dot { 0%,100%{opacity:1;transform:scale(1)}50%{opacity:.2;transform:scale(1.8)} }
+.cover-h1 { font-family: var(--fd); font-size: clamp(2.8rem,7vw,5.5rem); line-height: .93; font-weight: 300; margin-bottom: 1.8rem; }
+.cover-h1 .l1 { display:block;color:var(--tx); }
+.cover-h1 .l2 { display:block;font-style:italic;background:linear-gradient(135deg,var(--gold-l) 0%,var(--gold) 45%,var(--gold-d) 100%);background-size:200% 200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:hg 7s ease infinite; }
+.cover-h1 .l3 { display:block;color:var(--mt);font-size:.85em;letter-spacing:.02em; }
+@keyframes hg { 0%,100%{background-position:0% 50%}50%{background-position:100% 50%} }
+.cover-sub { font-size:clamp(.9rem,1.2vw,1rem);color:var(--tx2);line-height:1.9;max-width:52ch;margin-bottom:2rem;font-weight:300; }
+.cover-sub strong { color: var(--gold); font-weight: 400; }
+.cover-pills { display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.8rem; }
+.cover-pill { padding:4px 13px;border:1px solid var(--bd);border-radius:var(--rp);font-family:var(--fc);font-size:.6rem;color:var(--mt);letter-spacing:.06em;text-transform:uppercase; }
+
+/* ── TIMELINE IN SLIDE ────────────────────────────────────────────────────── */
+.s-timeline { position:relative;padding-left:110px;margin-top:.5rem; }
+.s-timeline::before { content:'';position:absolute;left:88px;top:6px;bottom:6px;width:1px;background:linear-gradient(to bottom,var(--gold),rgba(184,150,46,.04)); }
+.s-tl-item { display:flex;gap:1.5rem;margin-bottom:1.6rem;align-items:flex-start;position:relative;margin-left:-110px;padding-left:110px; }
+.s-tl-yr { position:absolute;left:0;width:78px;text-align:right;font-family:var(--fc);font-size:.58rem;color:var(--gold);letter-spacing:.04em;padding-top:3px;opacity:.8; }
+.s-tl-dot { position:absolute;left:80px;top:4px;width:12px;height:12px;border-radius:50%;border:1.5px solid var(--gold);background:var(--bg);z-index:1;transition:all .35s; }
+.s-tl-item:hover .s-tl-dot { background:var(--gold);box-shadow:0 0 12px rgba(184,150,46,.4); }
+.s-tl-body h4 { font-size:.88rem;font-weight:500;color:var(--tx);margin-bottom:.25rem;font-family:var(--fs); }
+.s-tl-body p  { font-size:.78rem;color:var(--mt);line-height:1.8; }
+
+/* ── CONTACT SLIDE ────────────────────────────────────────────────────────── */
+.s-contact-links { display:flex;flex-direction:column;gap:.8rem;margin-top:1.5rem; }
+.s-clink { display:inline-flex;align-items:center;gap:9px;font-size:.86rem;color:var(--gold);transition:gap var(--t),opacity var(--t); }
+.s-clink:hover { gap:14px;opacity:.7; }
+.s-status { display:inline-flex;align-items:center;gap:7px;margin-top:1.2rem;background:rgba(90,154,106,.05);border:1px solid rgba(90,154,106,.15);padding:5px 13px;border-radius:var(--rp);font-family:var(--fc);font-size:.6rem;color:rgba(90,154,106,.85);letter-spacing:.07em; }
+.s-status span { width:5px;height:5px;border-radius:50%;background:var(--gn);animation:dot 2s infinite;flex-shrink:0; }
+
+/* ── RESPONSIVE SLIDE ────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .slide { padding: 1.5rem 5%; align-items: flex-start; overflow-y: auto; }
+  html, body { overflow: auto; height: auto; }
+  .slides-wrap { position: static; top: 52px; overflow: visible; }
+  .slide { position: static; opacity: 1 !important; transform: none !important; pointer-events: auto !important; display: none; }
+  .slide.active { display: flex; }
+  .slide-nav { position: sticky; }
+}
+</style>
 </head>
 <body>
 
-  <!-- Navigation -->
-  <nav id="nav">
-    <a href="#cover" class="nav-logo">
-      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-label="ChronoSenSium logo">
-        <circle cx="16" cy="16" r="14" stroke="#B8962E" stroke-width="1"/>
-        <circle cx="16" cy="16" r="8" stroke="#B8962E" stroke-width="0.75" stroke-dasharray="2 2"/>
-        <circle cx="16" cy="16" r="3" fill="#B8962E"/>
-        <line x1="16" y1="2" x2="16" y2="6" stroke="#B8962E" stroke-width="1.5"/>
-        <line x1="16" y1="26" x2="16" y2="30" stroke="#B8962E" stroke-width="1.5"/>
-        <line x1="2" y1="16" x2="6" y2="16" stroke="#B8962E" stroke-width="1.5"/>
-        <line x1="26" y1="16" x2="30" y2="16" stroke="#B8962E" stroke-width="1.5"/>
-      </svg>
-      <span class="nav-logo-text">ChronoSenSium</span>
-    </a>
-    <ul class="nav-links">
-      <li><a href="#vision">Vision</a></li>
-      <li><a href="#architecture">Architecture</a></li>
-      <li><a href="#civilisation">Civilisation</a></li>
-      <li><a href="#gouvernance">Gouvernance</a></li>
-      <li><a href="#capital">Capital</a></li>
-      <li><a href="#nda-flow"><span class="nav-cta">Accès Dossier</span></a></li>
-    </ul>
-  </nav>
+<div id="cur" aria-hidden="true"></div>
+<div id="cur-ring" aria-hidden="true"></div>
+<canvas id="cvs" aria-hidden="true"></canvas>
 
-  <!-- Reading progress -->
-  <div id="progress"></div>
+<!-- HEADER -->
+<header class="pres-header">
+  <div class="pres-brand">Chrono<em>SenSium</em></div>
+  <div class="pres-tag">CGEI · Présentation Institutionnelle · 2026</div>
+  <a href="index.html" class="pres-home">← Site principal</a>
+</header>
 
-  <!-- ═══════════════ COVER ═══════════════ -->
-  <section id="cover">
-    <div class="cover-bg"></div>
-    <!-- Orbital background SVG -->
-    <div class="cover-orbital">
-      <svg width="900" height="900" viewBox="0 0 900 900" fill="none">
-        <circle cx="450" cy="450" r="420" stroke="#B8962E" stroke-width="0.5"/>
-        <circle cx="450" cy="450" r="300" stroke="#B8962E" stroke-width="0.5" stroke-dasharray="4 8"/>
-        <circle cx="450" cy="450" r="180" stroke="#B8962E" stroke-width="0.5"/>
-        <circle cx="450" cy="450" r="60" stroke="#B8962E" stroke-width="0.75"/>
-        <circle cx="450" cy="450" r="8" fill="#B8962E"/>
-        <!-- Orbital dots -->
-        <circle cx="870" cy="450" r="4" fill="#B8962E"/>
-        <circle cx="450" cy="30" r="3" fill="#B8962E" opacity="0.6"/>
-        <circle cx="150" cy="450" r="3" fill="#B8962E" opacity="0.6"/>
-        <circle cx="723" cy="177" r="4" fill="#B8962E" opacity="0.4"/>
-      </svg>
-    </div>
+<!-- PROGRESS BAR -->
+<div class="progress-bar" aria-hidden="true">
+  <div class="progress-fill" id="prog-fill"></div>
+</div>
 
-    <div class="cover-badge">
-      <span>Confidentiel — Sélectif</span>
-    </div>
+<!-- SLIDES WRAPPER -->
+<div class="slides-wrap" id="slides-wrap">
 
-    <div class="cover-eyebrow">
-      <span class="ornament"></span>
-      Cosmic Genomic Essentialization Initiative
-      <span class="ornament"></span>
-    </div>
-
-    <h1 class="cover-title">
-      ChronoSenSium<br/>
-      <em>Technologies</em>
-    </h1>
-
-    <p class="cover-subtitle">
-      Infrastructure de Civilisation — Horizon 2079
-    </p>
-
-    <div class="cover-divider">
-      <div class="cover-divider-line"></div>
-      <div class="cover-divider-diamond"></div>
-      <div class="cover-divider-line"></div>
-    </div>
-
-    <div class="cover-meta">
-      <div class="cover-meta-item">
-        <span class="cover-meta-label">Entité</span>
-        <span class="cover-meta-value">SOE / ChronoSenSium</span>
+  <!-- ── SLIDE 01 : COUVERTURE ─────────────────────────────────────── -->
+  <div class="slide active" id="s1" aria-label="Slide 1 — Couverture">
+    <div class="slide-inner">
+      <div class="cover-tag">
+        <span class="cover-tag-dot" aria-hidden="true"></span>
+        ChronoSenSium / CGEI &nbsp;·&nbsp; Phase I · 2026
       </div>
-      <div class="cover-meta-sep"></div>
-      <div class="cover-meta-item">
-        <span class="cover-meta-label">Capital initial</span>
-        <span class="cover-meta-value">15 – 40 M€</span>
+      <h1 class="cover-h1">
+        <span class="l1">L'infrastructure</span>
+        <span class="l2">de la prochaine</span>
+        <span class="l3">civilisation.</span>
+      </h1>
+      <p class="cover-sub">
+        <strong>La couche fondatrice absente du paysage actuel.</strong><br>
+        Souveraine. Auto-extensible. Gouvernée à l'échelle du siècle.
+      </p>
+      <div class="cover-pills">
+        <span class="cover-pill">Infrastructure orbitale LEO</span>
+        <span class="cover-pill">Fabrication auto-extensible</span>
+        <span class="cover-pill">Neurotechnologie</span>
+        <span class="cover-pill">Biologie de synthèse</span>
+        <span class="cover-pill">Gouvernance multi-juridictionnelle</span>
       </div>
-      <div class="cover-meta-sep"></div>
-      <div class="cover-meta-item">
-        <span class="cover-meta-label">Marché adressable</span>
-        <span class="cover-meta-value">47 T€</span>
-      </div>
-      <div class="cover-meta-sep"></div>
-      <div class="cover-meta-item">
-        <span class="cover-meta-label">Horizon</span>
-        <span class="cover-meta-value">2026 — 2079</span>
+      <div class="s-seal">
+        <strong>CONFIDENTIEL — SÉLECTIF</strong>
+        <p>Ce document est transmis de manière sélective. Il ne constitue pas une offre publique ni une demande de financement. Architecture propriétaire transmise uniquement sous accord de confidentialité.</p>
       </div>
     </div>
-
-    <div class="cover-cta-row">
-      <a href="#vision" class="btn-primary">
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1L13 7L7 13M1 7H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Découvrir l'Initiative
-      </a>
-      <button class="btn-secondary" onclick="openModal()">
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="4" width="12" height="9" rx="1" stroke="currentColor" stroke-width="1.2"/><path d="M4 4V3a3 3 0 016 0v1" stroke="currentColor" stroke-width="1.2"/></svg>
-        Demander Accès NDA
-      </button>
-    </div>
-
-    <div class="cover-scroll-hint">Explorer</div>
-  </section>
-
-  <!-- Confidential banner -->
-  <div class="confid-banner">
-    Ce document est confidentiel — soumis au NDA CGEI 2026 · Transmission sélective · Non constitutif d'une demande de financement
   </div>
 
-  <!-- ═══════════════ SLIDES ═══════════════ -->
-  <section class="section" id="vision">
-    <div class="section-inner">
-      <div class="section-header fade-in">
-        <div class="section-number">01</div>
-        <div class="section-header-text">
-          <div class="section-eyebrow">Vision Fondatrice</div>
-          <h2 class="section-title">Une institution de civilisation,<br/>non une entreprise technologique</h2>
-          <p class="section-desc">Cinq axes stratégiques. Chaque section présente une synthèse — cliquez pour accéder aux détails, et aux réponses aux questions complexes.</p>
-        </div>
-      </div>
-
-      <div class="slides-grid">
-
-        <!-- SLIDE 1 — VISION -->
-        <div class="slide-card fade-in" data-slide="1">
-          <div class="slide-header" onclick="toggleSlide(this)">
-            <div class="slide-header-left">
-              <span class="slide-num">01</span>
-              <div class="slide-icon">
-                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7" stroke="#B8962E" stroke-width="1.2"/><circle cx="9" cy="9" r="3" fill="#B8962E"/></svg>
-              </div>
-              <div class="slide-header-text">
-                <div class="slide-category">Positionnement</div>
-                <div class="slide-title">Ce que ChronoSenSium est — et ce que ce n'est pas</div>
-                <div class="slide-summary">Une fondation perpétuelle pilotant une infrastructure multi-planétaire, pas une startup.</div>
-              </div>
-            </div>
-            <div class="slide-chevron">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-          </div>
-          <div class="slide-body">
-            <div class="slide-content">
-              <p class="content-text">
-                ChronoSenSium est défini dans ses documents fondateurs comme une <strong>institution de civilisation</strong> — non une entreprise logicielle, non un fonds d'investissement, non un think tank. Son architecture est conçue pour opérer sur sept générations, avec une fondation suisse perpétuelle indépendante de tout actionnaire.
-              </p>
-              <div class="content-grid">
-                <div class="content-block">
-                  <div class="content-block-label">Structure juridique</div>
-                  <div class="content-block-value">Fondation Suisse Perpétuelle</div>
-                  <div class="content-block-sub">Genève/Zurich · Mandat 50 ans minimum · Indépendante de tout actionnaire</div>
-                </div>
-                <div class="content-block">
-                  <div class="content-block-label">Holding opérationnel</div>
-                  <div class="content-block-value">CGEI Holdings, Inc.</div>
-                  <div class="content-block-sub">Delaware C-Corp · + 5 entités souveraines · 15 pays stratégiques → 198</div>
-                </div>
-                <div class="content-block">
-                  <div class="content-block-label">Gouvernance</div>
-                  <div class="content-block-value">Multi-générationnelle</div>
-                  <div class="content-block-sub">Évaluation sur 7 générations · Pas de cycles trimestriels · Mission-lock fondation</div>
-                </div>
-              </div>
-              <p class="content-text">
-                La distinction est structurellement importante : aucun actionnaire, même majoritaire, ne peut modifier la mission de la fondation. Le capital investit dans CGEI Holdings — mais la direction stratégique est protégée par la fondation suisse, permanente et irrévocable.
-              </p>
-
-              <button class="faq-trigger" onclick="toggleFaq(this)">
-                <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="currentColor" stroke-width="1.2"/><text x="4.5" y="9" fill="currentColor" font-size="8" font-family="serif">?</text></svg>
-                Questions & Réponses
-              </button>
-              <div class="faq-section">
-                <div class="faq-label">Pour aller plus loin</div>
-                <div class="faq-item">
-                  <div class="faq-q" onclick="toggleFaqItem(this)">
-                    <span class="faq-q-text">Pourquoi une fondation suisse et non un SPV ou un fonds habituel ?</span>
-                    <span class="faq-chevron">▾</span>
-                  </div>
-                  <div class="faq-a"><div class="faq-a-inner">Une fondation suisse perpétuelle est irremplaçable par design : elle ne peut être rachetée, dissoute par un actionnaire, ni soumise à des pressions de liquidité à court terme. Elle garantit la continuité de la mission sur 50+ ans indépendamment de tout événement dans CGEI Holdings. C'est le garant institutionnel que ni un SPV ni une LLC ne peuvent offrir.</div></div>
-                </div>
-                <div class="faq-item">
-                  <div class="faq-q" onclick="toggleFaqItem(this)">
-                    <span class="faq-q-text">Quelle est la différence avec Neuralink ou SpaceX comme "visions long-terme" ?</span>
-                    <span class="faq-chevron">▾</span>
-                  </div>
-                  <div class="faq-a"><div class="faq-a-inner">SpaceX et Neuralink sont des entreprises avec des actionnaires majoritaires dont les décisions peuvent modifier radicalement la mission. CGEI adresse structurellement ce problème : la gouvernance multi-planétaire et la souveraineté corporelle des utilisateurs BCI sont protégées par la fondation indépendamment du fondateur, de ses héritiers ou de tout changement de contrôle.</div></div>
-                </div>
-                <div class="faq-item">
-                  <div class="faq-q" onclick="toggleFaqItem(this)">
-                    <span class="faq-q-text">Ce n'est pas une demande de financement — qu'est-ce que c'est alors ?</span>
-                    <span class="faq-chevron">▾</span>
-                  </div>
-                  <div class="faq-a"><div class="faq-a-inner">C'est une invitation à une participation stratégique dans une infrastructure de civilisation. Le risque n'est pas celui du fondateur — il est celui de l'avenir du vivant. CGEI est transmis sélectivement à des parties dont l'alignement stratégique est établi. La participation est une contribution à une architecture que personne d'autre ne construit.</div></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- SLIDE 2 — ARCHITECTURE CGEI -->
-        <div class="slide-card fade-in" data-slide="2">
-          <div class="slide-header" onclick="toggleSlide(this)">
-            <div class="slide-header-left">
-              <span class="slide-num">02</span>
-              <div class="slide-icon">
-                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="2" width="6" height="6" stroke="#B8962E" stroke-width="1.2"/><rect x="10" y="2" width="6" height="6" stroke="#B8962E" stroke-width="1.2"/><rect x="2" y="10" width="6" height="6" stroke="#B8962E" stroke-width="1.2"/><rect x="10" y="10" width="6" height="6" stroke="#B8962E" stroke-width="1.2"/></svg>
-              </div>
-              <div class="slide-header-text">
-                <div class="slide-category">Architecture CGEI</div>
-                <div class="slide-title">Quatre couches. FabCell. Q-Score. 47 000 entités.</div>
-                <div class="slide-summary">Un système de gouvernance, certification et orchestration couvrant 47 secteurs stratégiques mondiaux.</div>
-              </div>
-            </div>
-            <div class="slide-chevron">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-          </div>
-          <div class="slide-body">
-            <div class="slide-content">
-              <p class="content-text">L'architecture CGEI est structurée en quatre couches interdépendantes, conçues pour opérer sans infrastructure centralisée unique — de la terre vers l'orbite.</p>
-
-              <div class="arch-diagram">
-                <div class="arch-layer">
-                  <div class="arch-layer-num">I</div>
-                  <div class="arch-layer-info">
-                    <div class="arch-layer-name">Perception</div>
-                    <div class="arch-layer-desc">Captation de données multi-sources · Q-Scoring 47K · 47 000 entités · 8 clusters sectoriels</div>
-                  </div>
-                  <div class="arch-layer-tag">FabCell Input</div>
-                </div>
-                <div class="arch-layer">
-                  <div class="arch-layer-num">II</div>
-                  <div class="arch-layer-info">
-                    <div class="arch-layer-name">Intelligence</div>
-                    <div class="arch-layer-desc">96 qubits (2026) → 69 984 qubits (2032) · Décision distribuée · IA de conception biologique</div>
-                  </div>
-                  <div class="arch-layer-tag">Q-Score Engine</div>
-                </div>
-                <div class="arch-layer">
-                  <div class="arch-layer-num">III</div>
-                  <div class="arch-layer-info">
-                    <div class="arch-layer-name">Gouvernance</div>
-                    <div class="arch-layer-desc">Fondation suisse · Mission-lock · Contraintes éthiques permanentes · Multi-planétaire</div>
-                  </div>
-                  <div class="arch-layer-tag">Foundation Layer</div>
-                </div>
-                <div class="arch-layer">
-                  <div class="arch-layer-num">IV</div>
-                  <div class="arch-layer-info">
-                    <div class="arch-layer-name">Impact</div>
-                    <div class="arch-layer-desc">FabCell déployées (500–2 000 m²) · Orbital · Fabrication moléculaire · Relay entities</div>
-                  </div>
-                  <div class="arch-layer-tag">Global Deployment</div>
-                </div>
-              </div>
-
-              <div class="content-grid">
-                <div class="content-block">
-                  <div class="content-block-label">FabCell</div>
-                  <div class="content-block-value">€5–15M CAPEX</div>
-                  <div class="content-block-sub">Cellules autonomes distribuées · 500–2 000 m² · Orbital capable · &lt;$0.40/h vs $43/h terrestre</div>
-                </div>
-                <div class="content-block">
-                  <div class="content-block-label">Q-Score</div>
-                  <div class="content-block-value">Standard Open Apache 2.0</div>
-                  <div class="content-block-sub">Qualité · Fiabilité · Éthique · Impact sociétal · Analogie TFLOPS pour systèmes quantiques</div>
-                </div>
-              </div>
-
-              <button class="faq-trigger" onclick="toggleFaq(this)">
-                <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="currentColor" stroke-width="1.2"/><text x="4.5" y="9" fill="currentColor" font-size="8" font-family="serif">?</text></svg>
-                Questions & Réponses
-              </button>
-              <div class="faq-section">
-                <div class="faq-label">Pour aller plus loin</div>
-                <div class="faq-item">
-                  <div class="faq-q" onclick="toggleFaqItem(this)">
-                    <span class="faq-q-text">Qu'est-ce que le Q-Score concrètement ? En quoi diffère-t-il des métriques existantes ?</span>
-                    <span class="faq-chevron">▾</span>
-                  </div>
-                  <div class="faq-a"><div class="faq-a-inner">Le Q-Score est une métrique propriétaire qui mesure simultanément la qualité, la fiabilité, la vitesse, la précision, l'alignement éthique et l'impact sociétal d'une décision ou d'un système. C'est à la gouvernance ce que le TFLOPS est au calcul : un standard universel qui permet de comparer et certifier des systèmes hétérogènes. La version Q-Scoring 47K étend cette logique à 47 000 entités organisées en 8 clusters sectoriels — créant une couche d'orchestration au-dessus des industries existantes.</div></div>
-                </div>
-                <div class="faq-item">
-                  <div class="faq-q" onclick="toggleFaqItem(this)">
-                    <span class="faq-q-text">Pourquoi 47 secteurs ? Comment sont-ils sélectionnés ?</span>
-                    <span class="faq-chevron">▾</span>
-                  </div>
-                  <div class="faq-a"><div class="faq-a-inner">Les 47 secteurs ne sont pas un découpage vertical classique — ils représentent un maillage de certification, fiabilité, gouvernance, fabrication et interopérabilité conçu pour se positionner au-dessus des industries existantes et les coordonner. La sélection est faite selon les interdépendances critiques : un secteur est inclus s'il génère des externalités structurelles sur au moins 3 autres secteurs du maillage.</div></div>
-                </div>
-                <div class="faq-item">
-                  <div class="faq-q" onclick="toggleFaqItem(this)">
-                    <span class="faq-q-text">Le saut de 96 à 69 984 qubits en 6 ans est-il réaliste ?</span>
-                    <span class="faq-chevron">▾</span>
-                  </div>
-                  <div class="faq-a"><div class="faq-a-inner">La trajectoire est calibrée sur les courbes de stabilisation des qubits logiques observées depuis 2023, combinée à l'apport de la fabrication moléculaire atomiquement précise (FPAM) — qui permet de dépasser les contraintes de lithographie classique. Les détails techniques complets sont disponibles dans le dossier de due diligence, accessible après signature NDA.</div></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- SLIDE 3 — CIVILISATION -->
-        <div class="slide-card fade-in" data-slide="3">
-          <div class="slide-header" onclick="toggleSlide(this)">
-            <div class="slide-header-left">
-              <span class="slide-num">03</span>
-              <div class="slide-icon">
-                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7" stroke="#B8962E" stroke-width="1.2"/><path d="M9 2C9 2 5 6 5 9C5 12 9 16 9 16C9 16 13 12 13 9C13 6 9 2 9 2Z" stroke="#B8962E" stroke-width="1.2"/><path d="M2 9H16" stroke="#B8962E" stroke-width="1.2"/></svg>
-              </div>
-              <div class="slide-header-text">
-                <div class="slide-category">Infrastructure de Civilisation</div>
-                <div class="slide-title">Énergie, Transport, Santé, Conscience, Planète</div>
-                <div class="slide-summary">Cinq piliers qui remplacent les architectures actuelles — sans attendre la fin de leurs cycles.</div>
-              </div>
-            </div>
-            <div class="slide-chevron">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-          </div>
-          <div class="slide-body">
-            <div class="slide-content">
-              <p class="content-text">L'architecture CGEI ne se superpose pas aux systèmes existants — elle les <strong>remplace par conception</strong>, avec une contrainte fondamentale : <strong>aucune conséquence néfaste sur le vivant biologique actuel</strong> pendant la période de transition, estimée à 150 ans.</p>
-
-              <div class="content-grid">
-                <div class="content-block">
-                  <div class="content-block-label">Énergie Orbitale</div>
-                  <div class="content-block-value">Plateforme 680 km</div>
-                  <div class="content-block-sub">2 unités · 49 min offset · 35 GHz Ka-band · 5 000 km couverture · Réception sol + transport</div>
-                </div>
-                <div class="content-block">
-                  <div class="content-block-label">Transport</div>
-                  <div class="content-block-value">Mach 1.6 – 2.2</div>
-                  <div class="content-block-sub">&gt;1 000 passagers · Propulsion par friction · Réception énergie orbitale · Fin des aéroports</div>
-                </div>
-                <div class="content-block">
-                  <div class="content-block-label">Santé / Longévité</div>
-                  <div class="content-block-value">153 ans biologique max</div>
-                  <div class="content-block-sub">Une injection nanobot unique · Maintenance cellulaire permanente · Zéro effets néfastes</div>
-                </div>
-                <div class="content-block">
-                  <div class="content-block-label">Conscience</div>
-                  <div class="content-block-value">Journal synaptique continu</div>
-                  <div class="content-block-sub">Transfert post-cycle · Substrat adapté · Choix individuel · Multi-planétaire</div>
-                </div>
-                <div class="content-block">
-                  <div class="content-block-label">Supraconductivité</div>
-                  <div class="content-block-value">Remplacement lignes HT</div>
-                  <div class="content-block-sub">Longue distance sans perte · Compatible cycle en cours · Architecture de remplacement progressif</div>
-                </div>
-                <div class="content-block">
-                  <div class="content-block-label">Planète</div>
-                  <div class="content-block-value">Gestion CH₄</div>
-                  <div class="content-block-sub">Bio-oxydation + thermosiphons · Réseau orbital de capteurs · Régulation non-impactante</div>
-                </div>
-              </div>
-
-              <p class="content-text">La métrique de civilisation propriétaire <strong>C = (I × R × D) / (E × S)</strong> remplace l'échelle de Kardashev — qui ne prend en compte qu'une variable (énergie consommée) là où CGEI intègre 300+ facteurs d'interdépendance.</p>
-
-              <button class="faq-trigger" onclick="toggleFaq(this)">
-                <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="currentColor" stroke-width="1.2"/><text x="4.5" y="9" fill="currentColor" font-size="8" font-family="serif">?</text></svg>
-                Questions & Réponses
-              </button>
-              <div class="faq-section">
-                <div class="faq-label">Pour aller plus loin</div>
-                <div class="faq-item">
-                  <div class="faq-q" onclick="toggleFaqItem(this)">
-                    <span class="faq-q-text">Pourquoi "fin des aéroports" — est-ce une position réaliste à 50 ans ?</span>
-                    <span class="faq-chevron">▾</span>
-                  </div>
-                  <div class="faq-a"><div class="faq-a-inner">Si l'architecture de transport orbital-récepteur atteint sa cible (Mach 1.6–2.2, &gt;1 000 passagers, énergie orbitale directe), les aéroports deviennent une infrastructure de transition redondante. Ce n'est pas une position idéologique — c'est une conséquence d'architecture : si le réseau de transport n'a plus besoin d'infrastructures au sol coûteuses pour décoller ou atterrir, le modèle économique des aéroports disparaît naturellement. L'horizon est 2060–2079 selon les scénarios.</div></div>
-                </div>
-                <div class="faq-item">
-                  <div class="faq-q" onclick="toggleFaqItem(this)">
-                    <span class="faq-q-text">Le transfert de conscience — est-ce dans le scope réel ou illustratif ?</span>
-                    <span class="faq-chevron">▾</span>
-                  </div>
-                  <div class="faq-a"><div class="faq-a-inner">Il est dans le scope réel de CGEI Phase 4–5 (2046–2079). Le journal synaptique continu est une extension logique des BCI de haute fréquence — la question technique n'est pas "si" mais "quand la densité de captation est suffisante". Le transfert vers un substrat adapté n'implique pas nécessairement une conscience digitale au sens science-fiction — mais une continuité mémorielle et identitaire transposable sur un autre support biologique ou hybride. Détails dans le dossier technique, après NDA.</div></div>
-                </div>
-                <div class="faq-item">
-                  <div class="faq-q" onclick="toggleFaqItem(this)">
-                    <span class="faq-q-text">Comment garantir "zéro effets néfastes" pour le nanobot médical ?</span>
-                    <span class="faq-chevron">▾</span>
-                  </div>
-                  <div class="faq-a"><div class="faq-a-inner">La contrainte d'inviolabilité du vivant est non-dérogeable dans les statuts de la fondation. Le cahier des charges technique impose des protocoles de réversibilité complète et une couche de surveillance immunitaire-compatible avant tout déploiement. Les tests en environnement extrême (orbite, Mars) précèdent tout déploiement terrestre large-échelle. Il ne s'agit pas d'un produit commercialisable avant validation indépendante sur 10+ ans.</div></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- SLIDE 4 — GOUVERNANCE & ÉTHIQUE -->
-        <div class="slide-card fade-in" data-slide="4">
-          <div class="slide-header" onclick="toggleSlide(this)">
-            <div class="slide-header-left">
-              <span class="slide-num">04</span>
-              <div class="slide-icon">
-                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2L16 6V12L9 16L2 12V6L9 2Z" stroke="#B8962E" stroke-width="1.2"/><circle cx="9" cy="9" r="2.5" fill="#B8962E" opacity="0.6"/></svg>
-              </div>
-              <div class="slide-header-text">
-                <div class="slide-category">Gouvernance & Contraintes</div>
-                <div class="slide-title">Cinq contraintes éthiques permanentes, non-dérogeables</div>
-                <div class="slide-summary">Ce que aucun actionnaire ne peut modifier — même majoritaire. C'est la garantie institutionnelle.</div>
-              </div>
-            </div>
-            <div class="slide-chevron">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-          </div>
-          <div class="slide-body">
-            <div class="slide-content">
-              <div class="ethics-grid">
-                <div class="ethics-item">
-                  <div class="ethics-icon">⊘</div>
-                  <div class="ethics-text">
-                    <div class="ethics-title">Inviolabilité du Vivant</div>
-                    <div class="ethics-desc">Aucun développement militaire offensif. Space Military Shares ≤ 10%, non-voting, approbation fondation requise.</div>
-                  </div>
-                </div>
-                <div class="ethics-item">
-                  <div class="ethics-icon">◈</div>
-                  <div class="ethics-text">
-                    <div class="ethics-title">Souveraineté Corporelle</div>
-                    <div class="ethics-desc">Données biologiques et neurales propriété de l'individu. Permanent. Sans exception.</div>
-                  </div>
-                </div>
-                <div class="ethics-item">
-                  <div class="ethics-icon">⊕</div>
-                  <div class="ethics-text">
-                    <div class="ethics-title">Global South 15%</div>
-                    <div class="ethics-desc">15% des revenus nets CGEI alloués au Global South. Non-conditionnel. Non-négociable. Inscrit dans les statuts.</div>
-                  </div>
-                </div>
-                <div class="ethics-item">
-                  <div class="ethics-icon">⊞</div>
-                  <div class="ethics-text">
-                    <div class="ethics-title">Gouvernance Multi-Générationnelle</div>
-                    <div class="ethics-desc">Fondation suisse indépendante de tout actionnaire. Évaluation sur 7 générations. Pas de pression de liquidité.</div>
-                  </div>
-                </div>
-                <div class="ethics-item">
-                  <div class="ethics-icon">◉</div>
-                  <div class="ethics-text">
-                    <div class="ethics-title">Transparence Stratégique</div>
-                    <div class="ethics-desc">Entre parties signataires, dans le périmètre NDA. Pas de manipulation des projections ni des tests de fiabilité.</div>
-                  </div>
-                </div>
-              </div>
-
-              <p class="content-text">Ces contraintes sont inscrites dans les statuts de la Fondation Suisse Perpétuelle — pas dans le pacte d'actionnaires. Aucune décision de CGEI Holdings ou d'un quelconque actionnaire ne peut les modifier. C'est l'architecture même qui crée la garantie, non la bonne volonté des parties.</p>
-
-              <button class="faq-trigger" onclick="toggleFaq(this)">
-                <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="currentColor" stroke-width="1.2"/><text x="4.5" y="9" fill="currentColor" font-size="8" font-family="serif">?</text></svg>
-                Questions & Réponses
-              </button>
-              <div class="faq-section">
-                <div class="faq-label">Pour aller plus loin</div>
-                <div class="faq-item">
-                  <div class="faq-q" onclick="toggleFaqItem(this)">
-                    <span class="faq-q-text">Que signifie concrètement "approbation fondation" pour les Space Military Shares ?</span>
-                    <span class="faq-chevron">▾</span>
-                  </div>
-                  <div class="faq-a"><div class="faq-a-inner">Les Space Military Shares sont des instruments non-voting qui ne peuvent être transférés qu'avec l'accord explicite du Conseil de la Fondation Suisse — dont la composition est régie par les statuts fondateurs et ne peut pas être contrôlée par CGEI Holdings. En pratique, cela signifie qu'un actionnaire, même Tier 3 Lead, ne peut décider unilatéralement d'une application militaire d'une technologie spatiale CGEI.</div></div>
-                </div>
-                <div class="faq-item">
-                  <div class="faq-q" onclick="toggleFaqItem(this)">
-                    <span class="faq-q-text">L'arbitrage Zurich est-il favorable à CGEI ou neutre ?</span>
-                    <span class="faq-chevron">▾</span>
-                  </div>
-                  <div class="faq-a"><div class="faq-a-inner">Le Centre d'Arbitrage de Zurich est l'une des juridictions d'arbitrage commerciales les plus respectées au monde, avec une forte tradition de neutralité et de confidentialité. Le choix du droit suisse est stratégique : il offre une protection maximale des clauses fondatrices tout en étant internationalement reconnu et exécutable. Les décisions sont définitives et exécutoires dans 160+ pays via la Convention de New York.</div></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- SLIDE 5 — CAPITAL & PROJECTIONS -->
-        <div class="slide-card fade-in" data-slide="5">
-          <div class="slide-header" onclick="toggleSlide(this)">
-            <div class="slide-header-left">
-              <span class="slide-num">05</span>
-              <div class="slide-icon">
-                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 14L6 9L10 11L16 4" stroke="#B8962E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="4" r="1.5" fill="#B8962E"/></svg>
-              </div>
-              <div class="slide-header-text">
-                <div class="slide-category">Structure de Capital</div>
-                <div class="slide-title">Trois paliers. Projections 2026–2079. 47 T€ marché.</div>
-                <div class="slide-summary">Capital initial 15–40 M€ requis maintenant. Tiers T1–T3 structurés pour 7 partenaires stratégiques.</div>
-              </div>
-            </div>
-            <div class="slide-chevron">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-          </div>
-          <div class="slide-body">
-            <div class="slide-content">
-              <div class="tier-grid">
-                <div class="tier-card">
-                  <div class="tier-label">Tier 1</div>
-                  <div class="tier-amount">Participation minoritaire</div>
-                  <div class="tier-rows">
-                    <div class="tier-row"><span class="tier-row-label">Capital</span><span class="tier-row-value">À définir</span></div>
-                    <div class="tier-row"><span class="tier-row-label">Vote</span><span class="tier-row-value">Minoritaire</span></div>
-                    <div class="tier-row"><span class="tier-row-label">Économique</span><span class="tier-row-value">Droits limités</span></div>
-                    <div class="tier-row"><span class="tier-row-label">Lock-up</span><span class="tier-row-value">24 mois</span></div>
-                    <div class="tier-row"><span class="tier-row-label">Conseil</span><span class="tier-row-value">—</span></div>
-                  </div>
-                </div>
-                <div class="tier-card">
-                  <div class="tier-label">Tier 2</div>
-                  <div class="tier-amount">$1,8B – 3,5B</div>
-                  <div class="tier-rows">
-                    <div class="tier-row"><span class="tier-row-label">Capital</span><span class="tier-row-value">$1,8B – 3,5B</span></div>
-                    <div class="tier-row"><span class="tier-row-label">Vote</span><span class="tier-row-value">38–48%</span></div>
-                    <div class="tier-row"><span class="tier-row-label">Économique</span><span class="tier-row-value">55%</span></div>
-                    <div class="tier-row"><span class="tier-row-label">Lock-up</span><span class="tier-row-value">36 mois</span></div>
-                    <div class="tier-row"><span class="tier-row-label">Conseil</span><span class="tier-row-value">1 siège actif</span></div>
-                  </div>
-                </div>
-                <div class="tier-card tier-featured">
-                  <div class="tier-label">Tier 3 Lead</div>
-                  <div class="tier-amount">$3,5B+</div>
-                  <div class="tier-rows">
-                    <div class="tier-row"><span class="tier-row-label">Capital</span><span class="tier-row-value">$3,5B+</span></div>
-                    <div class="tier-row"><span class="tier-row-label">Vote</span><span class="tier-row-value">55%+</span></div>
-                    <div class="tier-row"><span class="tier-row-label">Économique</span><span class="tier-row-value">70%+</span></div>
-                    <div class="tier-row"><span class="tier-row-label">Lock-up</span><span class="tier-row-value">48 mois</span></div>
-                    <div class="tier-row"><span class="tier-row-label">Conseil</span><span class="tier-row-value">2 sièges + Fondation obs.</span></div>
-                  </div>
-                </div>
-              </div>
-
-              <table class="fin-table">
-                <thead>
-                  <tr>
-                    <th>Année</th>
-                    <th>Revenue Total</th>
-                    <th>Fondation (15%)</th>
-                    <th>CGEI Holdings (25%)</th>
-                    <th>5 Entités (60%)</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr><td>2026</td><td>$200M</td><td>$30M</td><td>$50M</td><td>$120M</td></tr>
-                  <tr><td>2027</td><td>$250M</td><td>$37,5M</td><td>$62,5M</td><td>$150M</td></tr>
-                  <tr><td>2030</td><td>$400M</td><td>$60M</td><td>$100M</td><td>$240M</td></tr>
-                  <tr><td>2035</td><td>$550M</td><td>$82,5M</td><td>$137,5M</td><td>$330M</td></tr>
-                  <tr><td>2045</td><td>$570M+</td><td>~$86M</td><td>~$143M</td><td>~$342M</td></tr>
-                  <tr><td>2079</td><td>$800M</td><td>$120M</td><td>$200M</td><td>$480M</td></tr>
-                </tbody>
-              </table>
-
-              <p class="content-text" style="font-size:12px; margin-top: -8px;">
-                Note : La valorisation de référence 47T€ représente le marché mondial du full numérique, base du futur marché robotique à conscience distribuée. Le calcul de gain intègre les interdépendances d'usages multiples — non les seules transactions directes.
-              </p>
-
-              <button class="faq-trigger" onclick="toggleFaq(this)">
-                <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="currentColor" stroke-width="1.2"/><text x="4.5" y="9" fill="currentColor" font-size="8" font-family="serif">?</text></svg>
-                Questions & Réponses
-              </button>
-              <div class="faq-section">
-                <div class="faq-label">Pour aller plus loin</div>
-                <div class="faq-item">
-                  <div class="faq-q" onclick="toggleFaqItem(this)">
-                    <span class="faq-q-text">Pourquoi 15–40 M€ maintenant — et non attendre une levée plus tardive ?</span>
-                    <span class="faq-chevron">▾</span>
-                  </div>
-                  <div class="faq-a"><div class="faq-a-inner">Le capital initial de 15–40 M€ couvre la phase de déploiement opérationnel de la première FabCell, la finalisation du corpus de brevets, et l'amorçage du Q-Scoring 47K. Attendre 2030 n'est pas une option neutre : chaque mois de délai est une fenêtre où d'autres acteurs peuvent approcher les mêmes architectures par dérivation partielle. La structure NDA avec clause anti-trahison existe précisément pour protéger cette fenêtre d'exclusivité.</div></div>
-                </div>
-                <div class="faq-item">
-                  <div class="faq-q" onclick="toggleFaqItem(this)">
-                    <span class="faq-q-text">Qu'est-ce que la "clause de non-réponse" dans les NDA — est-ce contraignant ?</span>
-                    <span class="faq-chevron">▾</span>
-                  </div>
-                  <div class="faq-a"><div class="faq-a-inner">L'Article 6 du NDA est mécanique : une non-réponse dans 30 jours est notifiée aux autres parties du cycle de divulgation, et le capital non-engagé est réalloué automatiquement aux signataires actifs — modifiant les ratios économiques en leur faveur. Ce n'est pas une pression subjective : c'est la conséquence structurelle d'une architecture de capital tier où les positions sont limitées. La perte est irréversible et indépendante de toute décision de CGEI.</div></div>
-                </div>
-                <div class="faq-item">
-                  <div class="faq-q" onclick="toggleFaqItem(this)">
-                    <span class="faq-q-text">Comment interpréter la valorisation 47T€ — est-ce sérieux ?</span>
-                    <span class="faq-chevron">▾</span>
-                  </div>
-                  <div class="faq-a"><div class="faq-a-inner">Le 47T€ n'est pas une valorisation de CGEI — c'est la taille du marché adressable total selon le scénario de plein déploiement (2079). Il représente la convergence du full numérique, du marché robotique, de la conscience distribuée, et des infrastructures de gouvernance mondiale. CGEI ne capte pas 100% de ce marché — mais sa position de couche d'orchestration au-dessus de 47 secteurs lui confère une extraction de valeur structurelle. Le workbook de projections détaille les scénarios de capture. Disponible après NDA.</div></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════════ ROADMAP TIMELINE ═══════════════ -->
-  <section class="section" id="civilisation" style="background: var(--bg2); border-top: 1px solid var(--gold-border); border-bottom: 1px solid var(--gold-border);">
-    <div class="section-inner">
-      <div class="section-header fade-in">
-        <div class="section-number">06</div>
-        <div class="section-header-text">
-          <div class="section-eyebrow">Roadmap Civilisationnelle</div>
-          <h2 class="section-title">2026 — 2079 : Phases de Déploiement</h2>
-          <p class="section-desc">Chaque phase est conditionnée aux validations de la précédente. Pas d'annonce prématurée — chaque jalon est structurellement verrouillé.</p>
-        </div>
-      </div>
-      <div class="timeline fade-in">
-        <div class="timeline-item">
-          <div class="timeline-year">2026</div>
-          <div class="timeline-content">
-            <div class="timeline-title">Phase 0 — Fondation & Amorçage</div>
-            <div class="timeline-desc">Capital 15–40 M€ · Fondation Suisse constituée · 1ère FabCell opérationnelle · Q-Score Apache 2.0 publié · Corpus brevets finalisé · Closing T3/T4 2026</div>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-year">2027–30</div>
-          <div class="timeline-content">
-            <div class="timeline-title">Phase 1 — Déploiement Q-Scoring 47K</div>
-            <div class="timeline-desc">Onboarding 47 000 entités · 8 clusters sectoriels actifs · 5 entités souveraines opérationnelles · 15 pays couverts · Qubits 96 → 2 000</div>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-year">2030–35</div>
-          <div class="timeline-content">
-            <div class="timeline-title">Phase 2 — Expansion Globale</div>
-            <div class="timeline-desc">Coverage 198 pays · FabCells multi-sites · Prototypes énergie orbitale · Tests nanobot Phase I · Qubits → 10 000+</div>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-year">2035–45</div>
-          <div class="timeline-content">
-            <div class="timeline-title">Phase 3 — Infrastructure Orbitale</div>
-            <div class="timeline-desc">Plateforme 680 km opérationnelle · Supraconductivité longue distance · Transport Mach 1.6 prototype · Qubits 69 984 (2032)</div>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-year">2046–79</div>
-          <div class="timeline-content">
-            <div class="timeline-title">Phase 4–5 — Expansion Multi-Planétaire</div>
-            <div class="timeline-desc">Mars opérationnel · Relay entities hybrides · Conscience transférable · Architecture monétaire post-transactionnelle · Métrique C civilisation active</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════════ NDA FLOW ═══════════════ -->
-  <section class="section" id="nda-flow">
-    <div class="section-inner">
-      <div class="section-header fade-in">
-        <div class="section-number">07</div>
-        <div class="section-header-text">
-          <div class="section-eyebrow">Accès au Dossier Complet</div>
-          <h2 class="section-title">Cinq étapes. Un processus rigoureux.</h2>
-          <p class="section-desc">Le dossier complet — 6 documents + workbook XLSX 7 feuilles — est transmis uniquement après signature NDA. Aucune exception.</p>
-        </div>
-      </div>
-
-      <div class="flow-steps fade-in">
-        <div class="flow-step">
-          <div class="flow-step-num">1</div>
-          <div class="flow-step-title">Demande d'Accès</div>
-          <div class="flow-step-desc">Soumission du formulaire ci-dessous — identification et contexte de participation</div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-step-num">2</div>
-          <div class="flow-step-title">NDA CGEI 2026</div>
-          <div class="flow-step-desc">Signature de l'Accord de Non-Divulgation Avancé — délai 30 jours</div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-step-num">3</div>
-          <div class="flow-step-title">Dossier Due Diligence</div>
-          <div class="flow-step-desc">6 documents + XLSX 7 feuilles — projections, brevets, architecture technique</div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-step-num">4</div>
-          <div class="flow-step-title">Briefing Confidentiel</div>
-          <div class="flow-step-desc">Session de présentation roadmap et brevets — format et calendrier à définir</div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-step-num">5</div>
-          <div class="flow-step-title">Term Sheet & Closing</div>
-          <div class="flow-step-desc">Term Sheet définitif + LOI — Closing T3/T4 2026 selon palier</div>
-        </div>
-      </div>
-
-      <div class="nda-cta-box fade-in">
-        <h3 class="nda-cta-title">Demander l'Accès au Dossier CGEI</h3>
-        <p class="nda-cta-desc">Ce dossier est transmis sélectivement. La réception de ce document implique l'engagement à respecter les obligations de confidentialité du NDA CGEI 2026.</p>
-        <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
-          <button class="btn-primary" onclick="openModal()">
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="4" width="12" height="9" rx="1" stroke="currentColor" stroke-width="1.2"/><path d="M4 4V3a3 3 0 016 0v1" stroke="currentColor" stroke-width="1.2"/></svg>
-            Demander Accès NDA
-          </button>
-          <a href="mailto:contact@chronosensiumtechnologies.com" class="btn-secondary">
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="3" width="12" height="8" rx="1" stroke="currentColor" stroke-width="1.2"/><path d="M1 4l6 4 6-4" stroke="currentColor" stroke-width="1.2"/></svg>
-            Contact Direct
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════════ FOOTER ═══════════════ -->
-  <footer id="footer">
-    <div class="footer-inner">
-      <div class="footer-top">
+  <!-- ── SLIDE 02 : LE CONSTAT ─────────────────────────────────────── -->
+  <div class="slide" id="s2" aria-label="Slide 2 — Le Constat">
+    <div class="slide-inner">
+      <p class="s-eyebrow">01 — Le Constat</p>
+      <div class="s-two">
         <div>
-          <div class="footer-logo-text">ChronoSenSium Technologies</div>
-          <div class="footer-tagline">SOE / CGEI — Infrastructure de Civilisation — Horizon 2079</div>
+          <h2 class="s-h1">Cinq usines.<br>Deux pays.<br><em>Une seule civilisation.</em></h2>
+          <p class="s-lead">La totalité de l'infrastructure critique mondiale repose sur quelques sites terrestres concentrés. Ce n'est pas un risque de marché. C'est un point de défaillance unique dont la gravité croît avec notre dépendance technologique.</p>
+          <div class="s-bq">
+            <p>«&nbsp;Ce n'est pas moi qui risque — c'est l'avenir du vivant actuel.&nbsp;»</p>
+            <cite>— Mathieu Casseri, Fondateur · ChronoSenSium / SOE</cite>
+          </div>
         </div>
-        <div class="footer-contacts">
-          <div class="footer-contact-item">
-            <a href="mailto:contact@chronosensiumtechnologies.com">contact@chronosensiumtechnologies.com</a>
+        <div class="s-list">
+          <div class="s-li">
+            <div class="s-li-n">I</div>
+            <div>
+              <h4>Concentration critique</h4>
+              <p>Semiconducteurs, énergie, biologie synthétique — trois domaines de rupture concentrés sur deux pays, sans alternative souveraine viable à court terme.</p>
+            </div>
           </div>
-          <div class="footer-contact-item">
-            <a href="mailto:mcsri@pm.me">mcsri@pm.me</a>
+          <div class="s-li">
+            <div class="s-li-n">II</div>
+            <div>
+              <h4>Absence de substrat commun</h4>
+              <p>Chaque initiative civilisationnelle avancée opère en silo. Il n'existe pas de couche fondatrice partagée, souveraine et non privatisable sur laquelle elles pourraient converger.</p>
+            </div>
           </div>
-          <div class="footer-contact-item">Soleil Levant, Clamart, France</div>
+          <div class="s-li">
+            <div class="s-li-n">III</div>
+            <div>
+              <h4>Fenêtre d'action mesurable</h4>
+              <p>La temporalité n'est pas négociable. Les décisions structurantes des prochaines années conditionnent la configuration de l'infrastructure pour les cent ans suivants.</p>
+            </div>
+          </div>
         </div>
-      </div>
-      <div class="footer-divider"></div>
-      <div class="footer-bottom">
-        <div class="footer-copy">© 2026 SOE / ChronoSenSium Technologies — Mathieu Casseri, Fondateur</div>
-        <div class="footer-legal">CONFIDENTIEL — SÉLECTIF · NDA CGEI 2026 · Arbitrage Zurich · Droit Suisse</div>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ═══════════════ MODAL ═══════════════ -->
-  <div id="modal-overlay" onclick="handleOverlayClick(event)">
-    <div class="modal">
-      <button class="modal-close" onclick="closeModal()">✕</button>
-      <div id="modal-form-content">
-        <div class="modal-eyebrow">Accès Confidentiel</div>
-        <h2 class="modal-title">Demande d'Accès NDA</h2>
-        <p class="modal-desc">Ce formulaire est transmis directement à CGEI / ChronoSenSium. Votre demande sera traitée sous 48h. L'accès au dossier est conditionné à la signature du NDA CGEI 2026.</p>
-
-        <form id="contact-form" onsubmit="submitForm(event)">
-          <div class="form-group">
-            <label class="form-label" for="f-name">Nom complet</label>
-            <input type="text" id="f-name" name="name" class="form-input" placeholder="Prénom Nom" required />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="f-org">Organisation</label>
-            <input type="text" id="f-org" name="organization" class="form-input" placeholder="Entreprise / Institution" required />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="f-email">Email confidentiel</label>
-            <input type="email" id="f-email" name="email" class="form-input" placeholder="email@organisation.com" required />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="f-tier">Palier d'intérêt</label>
-            <select id="f-tier" name="tier" class="form-select" required>
-              <option value="" disabled selected>Sélectionner un palier</option>
-              <option value="T1">Tier 1 — Participation minoritaire</option>
-              <option value="T2">Tier 2 — $1,8B – 3,5B</option>
-              <option value="T3">Tier 3 Lead — $3,5B+</option>
-              <option value="Info">Information uniquement</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="f-context">Contexte de participation (optionnel)</label>
-            <textarea id="f-context" name="context" class="form-textarea" placeholder="Décrivez brièvement votre contexte et alignement stratégique avec CGEI..."></textarea>
-          </div>
-          <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
-            Soumettre la Demande
-          </button>
-          <p class="form-note">En soumettant ce formulaire, vous reconnaissez avoir pris connaissance de la nature confidentielle de ce dossier et vous engagez à respecter les obligations de confidentialité du NDA CGEI 2026 dès réception des documents.</p>
-        </form>
-      </div>
-
-      <div class="form-success" id="form-success">
-        <div class="form-success-icon">✓</div>
-        <div class="form-success-title">Demande Reçue</div>
-        <div class="form-success-desc">Votre demande d'accès a été transmise à CGEI / ChronoSenSium.<br/>Vous serez contacté sous 48h avec les instructions pour la signature NDA.</div>
       </div>
     </div>
   </div>
 
-  <script>
-    // ─── PROGRESS BAR ───
-    window.addEventListener('scroll', () => {
-      const scrolled = window.scrollY;
-      const total = document.body.scrollHeight - window.innerHeight;
-      const pct = total > 0 ? (scrolled / total) * 100 : 0;
-      document.getElementById('progress').style.width = pct + '%';
+  <!-- ── SLIDE 03 : ARCHITECTURE CGEI ──────────────────────────────── -->
+  <div class="slide" id="s3" aria-label="Slide 3 — Architecture">
+    <div class="slide-inner">
+      <p class="s-eyebrow">02 — Architecture CGEI</p>
+      <h2 class="s-h1">Quatre piliers.<br><em>Un vecteur commun.</em></h2>
+      <div class="s-cards">
+        <div class="s-card">
+          <div class="s-card-num">COUCHE I</div>
+          <h3>Énergie orbitale</h3>
+          <p>Captation et distribution d'énergie en orbite basse altitude (LEO). Indépendance des cycles climatiques. Scalabilité non linéaire.</p>
+          <span class="s-tag">Infrastructure</span>
+        </div>
+        <div class="s-card">
+          <div class="s-card-num">COUCHE II</div>
+          <h3>Transport de rupture</h3>
+          <p>Systèmes de mobilité à émission nulle couplés à l'infrastructure orbitale. Élimination des dépendances fossiles dans les chaînes logistiques critiques.</p>
+          <span class="s-tag">Mobilité</span>
+        </div>
+        <div class="s-card">
+          <div class="s-card-num">COUCHE III</div>
+          <h3>Santé cellulaire</h3>
+          <p>Ingénierie moléculaire et biologie de synthèse appliquées à la résilience biologique. Protocoles de maintenance cellulaire à l'échelle des populations.</p>
+          <span class="s-tag">Biosciences</span>
+        </div>
+        <div class="s-card">
+          <div class="s-card-num">COUCHE IV</div>
+          <h3>Équilibre planétaire</h3>
+          <p>Gestion systémique des cycles biogéochimiques. Substrat technologique pour les initiatives d'adaptation climatique et de régénération écosystémique.</p>
+          <span class="s-tag">Écosystèmes</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 04 : TRAJECTOIRE ─────────────────────────────────────── -->
+  <div class="slide" id="s4" aria-label="Slide 4 — Trajectoire 2026–2035">
+    <div class="slide-inner">
+      <p class="s-eyebrow">03 — Trajectoire 2026–2035</p>
+      <div class="s-two">
+        <div>
+          <h2 class="s-h1">Une décennie.<br><em>Deux phases critiques.</em></h2>
+          <p class="s-lead">La Phase I (2026–2031) pose les fondations institutionnelles et valide les protocoles. La Phase II (2032–2035) déploie le substrat commun opérationnel. L'architecture complète est transmise sous accord de confidentialité.</p>
+          <div class="s-seal" style="margin-top:1rem">
+            <strong>Au-delà de 2035</strong>
+            <p>La trajectoire long terme — Phase III et suivantes — est transmise exclusivement dans le cadre des accords de confidentialité. Horizon complet : transmis sur qualification.</p>
+          </div>
+        </div>
+        <div class="s-timeline">
+          <div class="s-tl-item">
+            <span class="s-tl-yr">2026</span>
+            <div class="s-tl-dot"></div>
+            <div class="s-tl-body">
+              <h4>Structuration institutionnelle</h4>
+              <p>Architecture multi-juridictionnelle. Fondation en cours. Premiers engagements institutionnels.</p>
+            </div>
+          </div>
+          <div class="s-tl-item">
+            <span class="s-tl-yr">2027–28</span>
+            <div class="s-tl-dot"></div>
+            <div class="s-tl-body">
+              <h4>Prototype et validation</h4>
+              <p>Premières unités opérationnelles. Validation des protocoles orbitaux. Réseau partenaires constitué.</p>
+            </div>
+          </div>
+          <div class="s-tl-item">
+            <span class="s-tl-yr">2029–31</span>
+            <div class="s-tl-dot"></div>
+            <div class="s-tl-body">
+              <h4>Déploiement Phase I</h4>
+              <p>Infrastructure orbitale active. Accès institutionnels ouverts. Intégration des 4 couches.</p>
+            </div>
+          </div>
+          <div class="s-tl-item">
+            <span class="s-tl-yr">2032–35</span>
+            <div class="s-tl-dot"></div>
+            <div class="s-tl-body">
+              <h4>Consolidation Phase II</h4>
+              <p>Substrat commun opérationnel. Gouvernance ouverte. Capacité auto-extensible confirmée.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 05 : GOUVERNANCE ─────────────────────────────────────── -->
+  <div class="slide" id="s5" aria-label="Slide 5 — Gouvernance">
+    <div class="slide-inner">
+      <p class="s-eyebrow">04 — Gouvernance</p>
+      <h2 class="s-h1">Conçue pour durer<br><em>un siècle minimum.</em></h2>
+      <div class="s-cards">
+        <div class="s-card">
+          <div class="s-card-num">STRUCTURE</div>
+          <h3>Multi-juridictionnelle</h3>
+          <p>CH · DE · SG. Conçue pour survivre à tout cycle politique ou économique. Sans point de contrôle unique.</p>
+          <span class="s-tag">Fondation</span>
+        </div>
+        <div class="s-card">
+          <div class="s-card-num">MODÈLE</div>
+          <h3>Open &amp; non privatisable</h3>
+          <p>Protocoles core statutairement non privatisables. Co-détention institutionnelle. Mandat minimum 50 ans.</p>
+          <span class="s-tag">Ouvert</span>
+        </div>
+        <div class="s-card">
+          <div class="s-card-num">PRINCIPE</div>
+          <h3>Accès universel</h3>
+          <p>Aucune capacité déployée sans alternative universellement accessible. Un droit de condition humaine — non un privilège économique.</p>
+          <span class="s-tag">Non négociable</span>
+        </div>
+        <div class="s-card">
+          <div class="s-card-num">TRANSMISSION</div>
+          <h3>Sélective &amp; confidentielle</h3>
+          <p>Architecture transmise aux partenaires qualifiés après premier échange. Jamais exposée publiquement.</p>
+          <span class="s-tag">Confidentialité</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 06 : POSITIONNEMENT ─────────────────────────────────── -->
+  <div class="slide" id="s6" aria-label="Slide 6 — Positionnement">
+    <div class="slide-inner">
+      <p class="s-eyebrow">05 — Positionnement</p>
+      <div class="s-two">
+        <div>
+          <h2 class="s-h1">La couche<br><em>manquante.</em></h2>
+          <p class="s-lead">Les grandes initiatives d'anticipation scientifique — neurotechnologie, augmentation des écosystèmes, prévention des conflits — opèrent sans substrat commun souverain. ChronoSenSium construit précisément ce substrat : absent des initiatives actuelles, condition sine qua non de leur déploiement réel.</p>
+          <p class="s-lead" style="margin-top:-.5rem">CGEI ne se positionne pas comme un projet parmi d'autres. Elle apporte la couche fondatrice qui transforme l'ambition de chaque discipline en capacité opérationnelle — là où aucune infrastructure terrestre ne peut atteindre.</p>
+        </div>
+        <div>
+          <div class="s-terminal">
+            <div class="s-term-bar">
+              <div class="std r"></div><div class="std y"></div><div class="std g"></div>
+              <span class="s-term-title">cgei-positioning · 2026</span>
+            </div>
+            <div class="s-term-body">
+              <div><span class="tc-c">// Angle mort des initiatives actuelles</span></div>
+              <div><span class="tc-p">neurotechnologie</span><span class="tc-m">  → </span><span class="tc-w">substrat manquant</span></div>
+              <div><span class="tc-p">éco-augmentation</span><span class="tc-m">  → </span><span class="tc-w">substrat manquant</span></div>
+              <div><span class="tc-p">prévention conflits</span><span class="tc-m"> → </span><span class="tc-w">substrat manquant</span></div>
+              <div><span class="tc-c">// Ce que CGEI apporte</span></div>
+              <div><span class="tc-p">infrastructure LEO</span><span class="tc-m">  → </span><span class="tc-g">✓ vecteur commun</span></div>
+              <div><span class="tc-p">fabrication auto-ext.</span><span class="tc-m"> → </span><span class="tc-g">✓ non privatisable</span></div>
+              <div><span class="tc-p">gouvernance</span><span class="tc-m">        → </span><span class="tc-g">✓ siècle minimum</span></div>
+              <div><span class="tc-p">architecture</span><span class="tc-m">       → </span><span class="tc-b">[accord confidentialité]</span></div>
+            </div>
+          </div>
+          <div class="s-seal" style="margin-top:1rem">
+            <strong>Note de positionnement</strong>
+            <p>ChronoSenSium se positionne comme <strong style="color:var(--tx)">partenaire contributeur</strong> — non comme demandeur de financement. La distinction est statutairement inscrite.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 07 : PARTENARIAT ─────────────────────────────────────── -->
+  <div class="slide" id="s7" aria-label="Slide 7 — Modalités de partenariat">
+    <div class="slide-inner">
+      <p class="s-eyebrow">06 — Modalités de partenariat</p>
+      <h2 class="s-h1">Trois niveaux<br><em>d'engagement.</em></h2>
+      <div class="s-cards">
+        <div class="s-card">
+          <div class="s-card-num">NIVEAU 01</div>
+          <h3>Dialogue institutionnel</h3>
+          <p>Premier contact confidentiel. Présentation de positionnement. Échange sur les convergences possibles avec les initiatives en cours.</p>
+          <span class="s-tag">Email · 48h</span>
+        </div>
+        <div class="s-card">
+          <div class="s-card-num">NIVEAU 02</div>
+          <h3>Accord de confidentialité</h3>
+          <p>Documentation technique complète, White Paper, architecture détaillée — transmis après premier échange et signature d'un accord standard.</p>
+          <span class="s-tag">NDA standard</span>
+        </div>
+        <div class="s-card">
+          <div class="s-card-num">NIVEAU 03</div>
+          <h3>Engagement stratégique</h3>
+          <p>Co-construction du cadre de gouvernance, accès Phase I, participation à la structuration institutionnelle multi-juridictionnelle.</p>
+          <span class="s-tag">Sur qualification</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 08 : CONTACT ─────────────────────────────────────────── -->
+  <div class="slide" id="s8" aria-label="Slide 8 — Contact">
+    <div class="slide-inner">
+      <p class="s-eyebrow">07 — Engager le dialogue</p>
+      <div class="s-two">
+        <div>
+          <h2 class="s-h1">Toutes les demandes<br><em>sérieuses reçoivent<br>une réponse.</em></h2>
+          <p class="s-lead">White Paper, architecture et documentation de positionnement stratégique disponibles après premier échange confidentiel. Réponse sous 48 heures garantie.</p>
+          <div class="s-contact-links">
+            <a href="mailto:contact@chronosensiumtechnologies.com" class="s-clink">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              contact@chronosensiumtechnologies.com
+            </a>
+            <a href="mailto:mcsri@pm.me" class="s-clink">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              mcsri@pm.me
+            </a>
+          </div>
+          <div class="s-status">
+            <span aria-hidden="true"></span>Disponible · Réponse sous 48h garantie
+          </div>
+        </div>
+        <div>
+          <div class="s-seal">
+            <strong>Mathieu Casseri · Fondateur</strong>
+            <p>SOE / ChronoSenSium Technologies<br>Clamart, France<br>Fondation CH · DE · SG [en cours de structuration]</p>
+          </div>
+          <div class="s-terminal" style="margin-top:1rem">
+            <div class="s-term-bar">
+              <div class="std r"></div><div class="std y"></div><div class="std g"></div>
+              <span class="s-term-title">cgei-status · 2026</span>
+            </div>
+            <div class="s-term-body">
+              <div><span class="tc-p">phase</span><span class="tc-m">        → </span><span class="tc-g">Phase I · 2026 ✓ actif</span></div>
+              <div><span class="tc-p">horizon</span><span class="tc-m">      → </span><span class="tc-w">2026–2035 · Phase I &amp; II</span></div>
+              <div><span class="tc-p">architecture</span><span class="tc-m"> → </span><span class="tc-b">[accord confidentialité requis]</span></div>
+              <div><span class="tc-p">partenariats</span><span class="tc-m"> → </span><span class="tc-w">ouverts aux qualifiés</span></div>
+            </div>
+          </div>
+          <div class="s-cta-row">
+            <a href="index.html#contact" class="btn btn-primary">
+              Demander l'accès
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="index.html" class="btn btn-ghost">Site principal →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /slides-wrap -->
+
+<!-- ── NAVIGATION SLIDES ────────────────────────────────────────────────────── -->
+<nav class="slide-nav" aria-label="Navigation de présentation">
+  <button class="sn-btn" id="prev-btn" onclick="prevSlide()" aria-label="Slide précédente" disabled>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+  </button>
+  <div class="sn-dots" id="sn-dots" role="tablist" aria-label="Slides"></div>
+  <span class="sn-counter" id="sn-counter" aria-live="polite">1 / 8</span>
+  <button class="sn-btn" id="next-btn" onclick="nextSlide()" aria-label="Slide suivante">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+  </button>
+</nav>
+
+<script>
+/* ── CURSOR ───────────────────────────────────────────────────────────────── */
+(function(){
+  var c=document.getElementById('cur'),r=document.getElementById('cur-ring');
+  if(!c||!r||window.matchMedia('(hover:none)').matches)return;
+  var mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;c.style.left=mx+'px';c.style.top=my+'px';});
+  (function a(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;r.style.left=rx+'px';r.style.top=ry+'px';requestAnimationFrame(a)})();
+  document.querySelectorAll('a,button,.s-card,.s-li').forEach(function(el){
+    el.addEventListener('mouseenter',function(){c.classList.add('hov');r.classList.add('hov');});
+    el.addEventListener('mouseleave',function(){c.classList.remove('hov');r.classList.remove('hov');});
+  });
+})();
+
+/* ── CANVAS ───────────────────────────────────────────────────────────────── */
+(function(){
+  var cv=document.getElementById('cvs');
+  if(!cv||window.innerWidth<768){if(cv)cv.style.display='none';return;}
+  var ctx=cv.getContext('2d'),W,H,pts=[];
+  function rsz(){W=cv.width=window.innerWidth;H=cv.height=window.innerHeight;}
+  rsz();window.addEventListener('resize',rsz);
+  function P(){this.x=Math.random()*W;this.y=Math.random()*H;this.vx=(Math.random()-.5)*.15;this.vy=(Math.random()-.5)*.15;this.s=Math.random()*.8+.2;this.a=Math.random()*.15+.03;}
+  P.prototype.u=function(){this.x+=this.vx;this.y+=this.vy;if(this.x<0||this.x>W||this.y<0||this.y>H){this.x=Math.random()*W;this.y=Math.random()*H;}};
+  P.prototype.d=function(){ctx.beginPath();ctx.arc(this.x,this.y,this.s,0,Math.PI*2);ctx.fillStyle='rgba(184,150,46,'+this.a+')';ctx.fill();};
+  for(var i=0;i<60;i++)pts.push(new P());
+  (function anim(){ctx.clearRect(0,0,W,H);pts.forEach(function(p){p.u();p.d();});requestAnimationFrame(anim);})();
+})();
+
+/* ── SLIDE ENGINE ─────────────────────────────────────────────────────────── */
+var TOTAL    = 8;
+var current  = 1;
+var isAnim   = false;
+
+var progFill  = document.getElementById('prog-fill');
+var counter   = document.getElementById('sn-counter');
+var prevBtn   = document.getElementById('prev-btn');
+var nextBtn   = document.getElementById('next-btn');
+var dotsWrap  = document.getElementById('sn-dots');
+
+// Build dots
+for (var i = 1; i <= TOTAL; i++) {
+  (function(n){
+    var d = document.createElement('button');
+    d.className = 'sn-dot' + (n === 1 ? ' active' : '');
+    d.setAttribute('role','tab');
+    d.setAttribute('aria-label','Slide ' + n);
+    d.setAttribute('aria-selected', n === 1 ? 'true' : 'false');
+    d.onclick = function(){ goTo(n); };
+    dotsWrap.appendChild(d);
+  })(i);
+}
+
+function goTo(n) {
+  if (isAnim || n === current || n < 1 || n > TOTAL) return;
+  isAnim = true;
+
+  var oldSlide = document.getElementById('s' + current);
+  var newSlide = document.getElementById('s' + n);
+  var dir = n > current ? 1 : -1;
+
+  // Sortie
+  oldSlide.style.transform = 'translateY(' + (-30 * dir) + 'px)';
+  oldSlide.style.opacity   = '0';
+  oldSlide.style.pointerEvents = 'none';
+
+  setTimeout(function(){
+    oldSlide.classList.remove('active');
+    oldSlide.style.transform = '';
+    oldSlide.style.opacity   = '';
+
+    current = n;
+    newSlide.style.transform = 'translateY(' + (30 * dir) + 'px)';
+    newSlide.style.opacity   = '0';
+    newSlide.classList.add('active');
+
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        newSlide.style.transition = 'opacity .5s cubic-bezier(.16,1,.3,1), transform .5s cubic-bezier(.16,1,.3,1)';
+        newSlide.style.transform  = 'translateY(0)';
+        newSlide.style.opacity    = '1';
+        setTimeout(function(){
+          newSlide.style.transition = '';
+          newSlide.style.transform  = '';
+          newSlide.style.opacity    = '';
+          newSlide.style.pointerEvents = '';
+          isAnim = false;
+        }, 520);
+      });
     });
 
-    // ─── NAV ACTIVE ───
-    const sections = ['cover','vision','civilisation','nda-flow'];
-    const navLinks = document.querySelectorAll('.nav-links a');
+    updateUI();
+  }, 280);
+}
 
-    function updateNav() {
-      const scroll = window.scrollY + 80;
-      sections.forEach(id => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        const top = el.offsetTop;
-        const bottom = top + el.offsetHeight;
-        if (scroll >= top && scroll < bottom) {
-          navLinks.forEach(a => {
-            a.classList.toggle('active', a.getAttribute('href') === '#' + id);
-          });
-        }
-      });
+function updateUI() {
+  counter.textContent = current + ' / ' + TOTAL;
+  prevBtn.disabled = current === 1;
+  nextBtn.disabled = current === TOTAL;
+  if (progFill) progFill.style.width = ((current / TOTAL) * 100) + '%';
+
+  var dots = dotsWrap.querySelectorAll('.sn-dot');
+  dots.forEach(function(d, i){
+    d.classList.toggle('active', i + 1 === current);
+    d.setAttribute('aria-selected', (i + 1 === current) ? 'true' : 'false');
+  });
+}
+
+function nextSlide() { goTo(current + 1); }
+function prevSlide() { goTo(current - 1); }
+window.nextSlide = nextSlide;
+window.prevSlide = prevSlide;
+
+// Keyboard
+document.addEventListener('keydown', function(e){
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown')  nextSlide();
+  if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')    prevSlide();
+});
+
+// Touch swipe
+(function(){
+  var sx = 0, sy = 0;
+  document.addEventListener('touchstart', function(e){ sx=e.touches[0].clientX; sy=e.touches[0].clientY; }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    var dx = sx - e.changedTouches[0].clientX;
+    var dy = sy - e.changedTouches[0].clientY;
+    if(Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 40){
+      if(dx > 0) nextSlide(); else prevSlide();
     }
-    window.addEventListener('scroll', updateNav);
+  }, {passive:true});
+})();
 
-    // ─── FADE IN OBSERVER ───
-    const fadeEls = document.querySelectorAll('.fade-in');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.08 });
-    fadeEls.forEach(el => observer.observe(el));
-
-    // ─── SLIDE TOGGLE ───
-    function toggleSlide(header) {
-      const card = header.closest('.slide-card');
-      const isOpen = card.classList.contains('open');
-
-      // Close all open slides
-      document.querySelectorAll('.slide-card.open').forEach(c => {
-        if (c !== card) c.classList.remove('open');
-      });
-
-      card.classList.toggle('open', !isOpen);
-    }
-
-    // ─── FAQ TOGGLE ───
-    function toggleFaq(btn) {
-      const section = btn.nextElementSibling;
-      const isVisible = section.classList.contains('visible');
-      section.classList.toggle('visible', !isVisible);
-      btn.textContent = isVisible ? '? Questions & Réponses' : '▲ Masquer';
-
-      // Rebuild button content properly
-      if (isVisible) {
-        btn.innerHTML = `<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="currentColor" stroke-width="1.2"/><text x="4.5" y="9" fill="currentColor" font-size="8" font-family="serif">?</text></svg> Questions & Réponses`;
-      } else {
-        btn.innerHTML = `<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 8l4-4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Masquer`;
-      }
-    }
-
-    function toggleFaqItem(qEl) {
-      const item = qEl.closest('.faq-item');
-      item.classList.toggle('open');
-    }
-
-    // ─── MODAL ───
-    function openModal() {
-      document.getElementById('modal-overlay').classList.add('open');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeModal() {
-      document.getElementById('modal-overlay').classList.remove('open');
-      document.body.style.overflow = '';
-    }
-
-    function handleOverlayClick(e) {
-      if (e.target === document.getElementById('modal-overlay')) {
-        closeModal();
-      }
-    }
-
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeModal();
-    });
-
-    // ─── FORM SUBMIT ───
-    async function submitForm(e) {
-      e.preventDefault();
-      const form = e.target;
-      const btn = form.querySelector('button[type="submit"]');
-      btn.textContent = 'Envoi en cours...';
-      btn.disabled = true;
-
-      const data = {
-        name: form.name.value,
-        organization: form.organization.value,
-        email: form.email.value,
-        tier: form.tier.value,
-        context: form.context.value,
-        _subject: 'CGEI — Demande Accès NDA: ' + form.name.value
-      };
-
-      try {
-        const res = await fetch('https://formspree.io/f/xpwzgwqr', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(data)
-        });
-
-        if (res.ok) {
-          document.getElementById('modal-form-content').style.display = 'none';
-          document.getElementById('form-success').classList.add('show');
-        } else {
-          throw new Error('Erreur réseau');
-        }
-      } catch (err) {
-        btn.textContent = 'Erreur — Réessayez';
-        btn.disabled = false;
-        // Fallback to mailto
-        window.location.href = `mailto:contact@chronosensiumtechnologies.com?subject=CGEI NDA Request&body=Nom: ${data.name}%0AOrganisation: ${data.organization}%0AEmail: ${data.email}%0APalier: ${data.tier}`;
-      }
-    }
-  </script>
-
+// Init progress
+updateUI();
+</script>
 </body>
 </html>
