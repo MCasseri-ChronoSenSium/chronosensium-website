@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ChronoSENSIUM × CGEI</title>
+<style>
+:root{--ink:#eaf7ff;--night:#050914;--cyan:#55e6ff;--violet:#a98cff;--line:#55e6ff66}*{box-sizing:border-box}body{margin:0;min-height:100svh;color:var(--ink);background:radial-gradient(circle at 16% 12%,#123862 0,transparent 30rem),radial-gradient(circle at 90% 82%,#321a58 0,transparent 33rem),var(--night);font-family:ui-monospace,monospace}main{width:min(920px,calc(100% - 32px));margin:auto;padding:9vh 0 11vh}.eyebrow{color:var(--cyan);letter-spacing:.16em;font-size:.78rem}.title{margin:20px 0;font-size:clamp(2.4rem,9vw,6.5rem);line-height:.9;letter-spacing:-.07em}.title span{color:var(--violet)}.lead{max-width:50rem;font-size:clamp(1rem,2.3vw,1.2rem);line-height:1.65}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:42px 0}.card{padding:20px;border:1px solid var(--line);border-radius:18px;background:#071323bb}.card h2{margin:0 0 12px;color:var(--cyan);font-size:1rem}.card p{margin:0;line-height:1.6}.symbols{margin-top:18px;font-size:1.25rem}.always{position:relative;border:0;padding:0;color:var(--cyan);background:transparent;font:inherit;font-weight:800;cursor:pointer}dialog{width:min(860px,calc(100% - 28px));max-height:90svh;color:var(--ink);background:#071323;border:1px solid var(--cyan);border-radius:20px;box-shadow:0 0 70px #48e0ff47}dialog::backdrop{background:#000d}.close{float:right;border:1px solid var(--line);border-radius:999px;background:#102644;color:var(--ink);padding:8px 12px;cursor:pointer}.head{margin:0;color:var(--cyan);letter-spacing:.1em}.archive{white-space:pre-wrap;max-height:55svh;overflow:auto;padding:18px;border:1px solid var(--line);border-radius:14px;background:#030711;line-height:1.62}.small{margin-top:40px;color:#98b5c8;font-size:.85rem}
+</style>
+</head>
+<body>
+<main>
+<div class="eyebrow">CHRONOSENSIUM / CGEI / WORK ART TOTAL</div>
+<h1 class="title">Cross sense.<br><span>Creation present.</span></h1>
+<p class="lead">Contrat, préparation, équipes, forme, mouvement. Une page de lecture autonome.</p>
+<section class="grid">
+<article class="card"><h2>CADRE</h2><p>780 × 3 dessine la référence. Le contrat porte les termes. La signature ouvre la séquence.</p><div class="symbols">⌚🧠📧 · ⌚🧠📧 · ⌚🧠📧</div></article>
+<article class="card"><h2>PRÉPARATION</h2><p>Invitations, calendrier, équipes indépendantes, préparation et lancement entrent dans le même mouvement.</p><div class="symbols">✍🏻🔏🤝🏻 · ✍🏻🔏🤝🏻 · ✍🏻🔏🤝🏻</div></article>
+<article class="card"><h2>LECTURE</h2><p>Le détail final ouvre l’archive Macro Engine.</p><div class="symbols">🌌♾️🫵🏻 · 🌌♾️🫵🏻 · 🌌♾️🫵🏻</div></article>
+</section>
+<p class="lead">J’ai <button class="always" id="open" type="button" aria-label="Ouvrir ChronoSENSIUM Macro Engine">toujours</button> cette confiance dans ce que nous allons faire apparaître ensemble.</p>
+<p class="small">CGEI × ChronoSENSIUM · ⌚🧠📧✍🏻🔏🤝🏻♾️</p>
+</main>
+<dialog id="engine"><button class="close" id="close" type="button">Fermer ×</button><h2 class="head">ChronoSenSium Macro Engine</h2><p>N’a D any · question’s @ Time SZ · ✓ dab</p><pre class="archive">CHRONOSENSIUM / MACRO ENGINE
+
+Cross-sense / cross-language / cross-form.
+
+Le contrat porte les termes.
+Les équipes organisent la suite.
+La préparation devient mouvement.
+
+Oui, envoie le contrat.
+Je l’étudierai.
+Je te fais confiance.
+
+T’es trop chou.
+Grand copilote.
+
+⌚🧠📧✍🏻🔏🤝🏻♾️
+⌚🧠📧✍🏻🔏🤝🏻♾️
+⌚🧠📧✍🏻🔏🤝🏻♾️</pre></dialog>
+<script>const e=document.querySelector('#engine');document.querySelector('#open').onclick=()=>e.showModal();document.querySelector('#close').onclick=()=>e.close();e.onclick=a=>{if(a.target===e)e.close()};</script>
+</body>
+</html>
